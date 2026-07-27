@@ -1,172 +1,239 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  Award,
+  BriefcaseBusiness,
+  Code2,
+  ExternalLink,
+  ShieldCheck,
+  Workflow,
+} from 'lucide-react';
 
 const experienceData = [
   {
-    title: 'Software Engineering Student',
+    title: 'Full-Stack Project Developer',
+    company: 'Personal and Team Projects',
+    date: 'Project experience',
+    description:
+      'Built and deployed projects in mobility, personal finance, and fitness, practicing responsive interfaces, APIs, authentication, database design, teamwork, and iterative improvement.',
+    Icon: Code2,
+  },
+  {
+    title: 'Software Engineering Trainee',
+    company: 'FPT Software',
+    date: 'Industry training',
+    description:
+      'Completed structured on-the-job training in a professional software environment, strengthening delivery discipline, collaboration, technical communication, and development workflow.',
+    Icon: BriefcaseBusiness,
+  },
+  {
+    title: 'Software Engineering Graduate',
     company: 'FPT University Can Tho',
-    date: '10/2022 - Present',
-    description: '4th-year student majoring in Software Engineering. Gaining deep understanding of SDLC, algorithms, and full-stack development.',
-    icon: '🎓',
-    color: '#4f772d',
-  },
-  {
-    title: 'Team Project Member',
-    company: 'Academic Projects',
-    date: 'Various',
-    description: 'Collaborated on several team projects including MeGo (vehicle rental platform), Co-Fitness, and SmartFinance AI — gaining real-world experience in software development, version control, and teamwork.',
-    icon: '👥',
-    color: '#0ea5e9',
-  },
-  {
-    title: 'Event Volunteer',
-    company: 'University Events',
-    date: 'Various',
-    description: 'Volunteered in various school events, improving my communication and organizational skills, as well as building strong relationships with peers.',
-    icon: '🤝',
-    color: '#e67e22',
-  },
-  {
-    title: 'Certifications',
-    company: 'Professional Development',
-    date: '2022 - Present',
-    icon: '📜',
-    color: '#a78bfa',
-    items: [
-      { text: 'FPT University Certification', issuer: 'FPT University', link: 'https://fap.fpt.edu.vn/temp/5d042c31-a8ff-4cc6-ac37-a7cdb9c9459a.pdf' },
-      { text: 'FPT University Certification', issuer: 'FPT University', link: 'https://fap.fpt.edu.vn/temp/6f785c70-c9df-43b3-897d-0293cc8c6853.pdf' },
-    ],
+    date: 'Academic background',
+    description:
+      'Completed coursework and projects covering programming fundamentals, algorithms, software architecture, full-stack development, testing, project management, and user experience.',
+    Icon: Workflow,
   },
 ];
 
-const Experience = () => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 80, damping: 25, restDelta: 0.001 });
+const certifications = [
+  {
+    title: 'Academic Excellence Recognition',
+    issuer: 'FPT University',
+    type: 'Academic recognition',
+    link: 'https://fap.fpt.edu.vn/temp/72a2ffda-7fb2-4dfc-a0c3-917273e64dec.pdf',
+  },
+  {
+    title: 'On-the-Job Training — FPT Software',
+    issuer: 'FPT Software',
+    type: 'On-the-job training',
+    link: 'https://fap.fpt.edu.vn/temp/aea7a77e-2898-49ef-be6d-2e2315df89e2.pdf',
+  },
+  {
+    title: 'English Level 6 — Summit 2',
+    issuer: 'FPT University',
+    type: 'Language certificate',
+    link: 'https://fap.fpt.edu.vn/temp/bfdf6e7c-e8e6-45f2-bb8b-1b9be8208ccf.pdf',
+  },
+  {
+    title: 'User Experience Research and Design',
+    issuer: 'Coursera',
+    type: 'Specialization',
+    link: 'https://coursera.org/share/1c30f3a3cfe0df098adbe87d55cac2e1',
+  },
+  {
+    title: 'Project Management Principles and Practices',
+    issuer: 'Coursera',
+    type: 'Specialization',
+    link: 'https://coursera.org/share/3e5a6565e95cd3eed1c4cc9c031bae55',
+  },
+  {
+    title: 'Certified Ethical Emerging Technologist',
+    issuer: 'CertNexus · Coursera',
+    type: 'Professional certificate',
+    link: 'https://coursera.org/share/13e22895f2877dec3e4a90ce13fbda51',
+  },
+  {
+    title: 'Software Development Lifecycle',
+    issuer: 'Coursera',
+    type: 'Specialization',
+    link: 'https://coursera.org/share/fce5563a8f5c17ae3843406bdc04449a',
+  },
+  {
+    title: 'Web Design for Everybody',
+    issuer: 'Coursera',
+    type: 'Specialization',
+    link: 'https://coursera.org/share/e7c003535799e62be741d194417a2df0',
+  },
+  {
+    title: 'Academic Skills for University Success',
+    issuer: 'Coursera',
+    type: 'Specialization',
+    link: 'https://coursera.org/share/a3d5c1210de93f4e56a0c1a7cdc07b65',
+  },
+];
 
-  return (
-    <section id="experience" className="relative py-32 px-4 overflow-hidden" ref={ref}
-      style={{ background: 'linear-gradient(180deg, #f2f7f4 0%, #e0f2fe 40%, #e8f5e9 70%, #f2f7f4 100%)' }}>
+const Experience = () => (
+  <section id="experience" className="journey-section relative overflow-hidden bg-[#f9fff8] px-5 py-24 sm:px-6 md:py-32">
+    <motion.div
+      aria-hidden="true"
+      className="experience-growth-line"
+      initial={{ scaleY: 0 }}
+      whileInView={{ scaleY: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+    />
 
-      {/* Water glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[900px] rounded-full"
-        style={{ background: 'radial-gradient(ellipse, rgba(14,165,233,0.12) 0%, transparent 60%)', filter: 'blur(80px)' }} />
-
-      <div className="max-w-5xl mx-auto relative z-10">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <h2 className="text-4xl md:text-6xl font-bold mb-6 text-center" style={{ fontFamily: "'Playfair Display', serif" }}>
-            <span style={{ color: '#0ea5e9' }}>03.</span>{' '}
-            <span className="text-[#132a13]">Experience River</span>{' '}
-            <span className="text-3xl">🏔️</span>
+    <div className="relative mx-auto max-w-7xl">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.16 }}
+        transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+        className="grid gap-12 lg:grid-cols-12 lg:gap-20"
+      >
+        <div className="lg:col-span-4">
+          <div className="section-kicker">
+            <span>E</span>
+            <span>Experience</span>
+          </div>
+          <h2 className="section-title mt-6">
+            Learning through
+            <span className="block italic text-[#568764]">projects and training.</span>
           </h2>
-          <p className="text-gray-600 text-center max-w-xl mx-auto mb-20 text-lg">
-            My journey through education, collaboration, and growth.
+          <p className="mt-7 text-base leading-8 text-[#5d7464]">
+            My current experience comes from software projects, structured
+            on-the-job training, university coursework, and continuous self-learning.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="relative">
-          {/* River line */}
-          <motion.div
-            className="absolute left-6 md:left-1/2 md:-translate-x-[1.5px] top-0 bottom-0 w-[3px] origin-top"
-            style={{
-              scaleY,
-              background: 'linear-gradient(180deg, rgba(14,165,233,0) 0%, rgba(14,165,233,0.3) 10%, rgba(2,132,199,0.6) 30%, rgba(14,165,233,0.7) 50%, rgba(2,132,199,0.6) 70%, rgba(14,165,233,0.3) 90%, rgba(14,165,233,0) 100%)',
-              boxShadow: '0 0 15px rgba(14,165,233,0.3)',
-            }}
-          />
-
-          <div className="space-y-16 md:space-y-24">
-            {experienceData.map((item, idx) => (
-              <div key={idx} className={`relative flex flex-col md:flex-row items-start ${idx % 2 === 0 ? 'md:justify-start' : 'md:justify-end'}`}>
-                {/* River node with pulse */}
-                <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 z-10">
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2, type: 'spring', bounce: 0.5 }}
-                    className="relative"
-                  >
-                    {/* Pulse ring */}
-                    <div className="absolute -inset-2 rounded-full animate-ping"
-                      style={{ background: `${item.color}20`, animationDuration: '3s' }} />
-                    {/* Node */}
-                    <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs relative"
-                      style={{
-                        background: `linear-gradient(135deg, ${item.color}, ${item.color}cc)`,
-                        boxShadow: `0 0 20px ${item.color}40`,
-                        color: 'white'
-                      }}>
-                      {item.icon}
-                    </div>
-                  </motion.div>
+        <div className="lg:col-span-8">
+          <div className="border-t border-[#34784c]/15">
+            {experienceData.map(({ title, company, date, description, Icon }, index) => (
+              <motion.article
+                key={title}
+                initial={{ opacity: 0, x: 18 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{
+                  duration: 0.62,
+                  delay: index * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="grid gap-5 border-b border-[#34784c]/15 py-7 sm:grid-cols-[64px_1fr] sm:py-8"
+              >
+                <div className="grid h-12 w-12 place-items-center rounded-2xl border border-[#34784c]/15 bg-[#edf8ed] text-[#286642]">
+                  <Icon className="h-5 w-5" strokeWidth={1.7} />
                 </div>
-
-                <motion.div
-                  initial={{ opacity: 0, x: idx % 2 === 0 ? -80 : 80, filter: 'blur(12px)' }}
-                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{ duration: 0.9, type: 'spring', bounce: 0.2 }}
-                  className={`w-full md:w-5/12 ml-16 md:ml-0 ${idx % 2 === 0 ? 'md:pr-16 md:text-right' : 'md:pl-16 text-left'}`}
-                >
-                  <div className="p-8 rounded-3xl group transition-all duration-500 hover:-translate-y-2 relative overflow-hidden" style={{
-                    background: 'rgba(255, 255, 255, 0.75)',
-                    border: `1px solid rgba(79, 119, 45, 0.15)`,
-                    backdropFilter: 'blur(20px)',
-                    boxShadow: '0 15px 45px rgba(0,0,0,0.03)',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = `${item.color}40`;
-                    e.currentTarget.style.boxShadow = `0 25px 50px rgba(79,119,45,0.08)`;
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = `rgba(79, 119, 45, 0.15)`;
-                    e.currentTarget.style.boxShadow = '0 15px 45px rgba(0,0,0,0.03)';
-                  }}>
-                    {/* Hover glow */}
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-3xl"
-                      style={{ background: `radial-gradient(circle at ${idx % 2 === 0 ? '100%' : '0%'} 0%, ${item.color}08, transparent 60%)` }} />
-
-                    <span className="text-xs font-bold mb-3 block tracking-wider uppercase relative z-10" style={{ color: item.color }}>
-                      {item.date}
+                <div>
+                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                    <div>
+                      <h3
+                        className="text-xl font-semibold text-[#173d2a]"
+                        style={{ fontFamily: 'var(--font-serif)' }}
+                      >
+                        {title}
+                      </h3>
+                      <p className="mt-1 text-sm font-bold text-[#467756]">{company}</p>
+                    </div>
+                    <span className="shrink-0 text-[10px] font-black uppercase tracking-[0.15em] text-[#6c8372]">
+                      {date}
                     </span>
-                    <h3 className="text-2xl font-bold text-[#132a13] mb-2 transition-colors duration-300 relative z-10"
-                      style={{ fontFamily: "'Playfair Display', serif" }}>
-                      {item.title}
-                    </h3>
-                    <h4 className="text-base text-gray-600 font-semibold mb-4 relative z-10">{item.company}</h4>
-
-                    {item.description && (
-                      <p className="text-gray-700 leading-relaxed relative z-10 text-sm">{item.description}</p>
-                    )}
-
-                    {item.items && (
-                      <div className="space-y-2.5 mt-3 relative z-10">
-                        {item.items.map((subItem, sIdx) => (
-                          <a key={sIdx} href={subItem.link} target="_blank" rel="noopener noreferrer"
-                            className="flex items-center justify-between p-3.5 rounded-2xl transition-all duration-300 group/item"
-                            style={{ background: 'rgba(255,255,255,0.9)', border: `1px solid rgba(79, 119, 45, 0.1)` }}
-                            onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${item.color}30`; e.currentTarget.style.background = `${item.color}05`; }}
-                            onMouseLeave={(e) => { e.currentTarget.style.borderColor = `rgba(79, 119, 45, 0.1)`; e.currentTarget.style.background = 'rgba(255,255,255,0.9)'; }}>
-                            <div className="flex flex-col">
-                              <span className="text-gray-800 font-bold text-xs">{subItem.text}</span>
-                              <span className="text-gray-500 text-[10px] mt-0.5">{subItem.issuer}</span>
-                            </div>
-                            <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover/item:text-[#4f772d] transition-colors flex-shrink-0 ml-4" />
-                          </a>
-                        ))}
-                      </div>
-                    )}
                   </div>
-                </motion.div>
-              </div>
+                  <p className="mt-4 max-w-2xl text-sm leading-7 text-[#5e7565]">
+                    {description}
+                  </p>
+                </div>
+              </motion.article>
             ))}
           </div>
         </div>
+      </motion.div>
+
+      <div className="mt-24 border-t border-[#34784c]/15 pt-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end"
+        >
+          <div>
+            <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-[#52765d]">
+              <Award className="h-4 w-4" strokeWidth={1.8} />
+              Verified credentials
+            </div>
+            <h3
+              className="mt-4 text-4xl font-semibold tracking-tight text-[#173d2a] md:text-5xl"
+              style={{ fontFamily: 'var(--font-serif)' }}
+            >
+              Certifications
+            </h3>
+          </div>
+          <div className="flex items-center gap-3 text-sm text-[#5e7565]">
+            <ShieldCheck className="h-5 w-5" strokeWidth={1.7} />
+            A curated set of verified academic and professional credentials
+          </div>
+        </motion.div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {certifications.map(({ title, issuer, type, link }, index) => (
+            <motion.a
+              key={title}
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.58,
+                delay: (index % 3) * 0.06,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group flex min-h-[210px] flex-col rounded-[1.5rem] border border-[#34784c]/12 bg-[#eef8ee] p-5 transition hover:-translate-y-1.5 hover:border-[#34784c]/28 hover:bg-white hover:shadow-[0_20px_46px_rgba(45,111,64,0.1)]"
+            >
+              <div className="flex items-start justify-between">
+                <div className="grid h-11 w-11 place-items-center rounded-xl border border-[#34784c]/15 bg-[#f8fff6] text-[#286642] transition group-hover:bg-[#2a7649] group-hover:text-white">
+                  <Award className="h-5 w-5" strokeWidth={1.7} />
+                </div>
+                <ExternalLink className="h-4 w-4 text-[#708578] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#286642]" />
+              </div>
+
+              <h4 className="mt-6 text-base font-extrabold leading-6 text-[#173d2a]">
+                {title}
+              </h4>
+              <div className="mt-auto pt-5">
+                <p className="text-xs font-bold text-[#477154]">{issuer}</p>
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.13em] text-[#74887a]">
+                  {type}
+                </p>
+              </div>
+            </motion.a>
+          ))}
+        </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Experience;

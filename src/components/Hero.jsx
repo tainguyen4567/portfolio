@@ -1,205 +1,304 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import ParticleCanvas from './ParticleCanvas';
-import { HeroScene } from './Scene3D';
+import { useEffect, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Code2,
+  Download,
+  FileText,
+  GraduationCap,
+  Layers3,
+  Mail,
+} from 'lucide-react';
+import { GitHubIcon, GitLabIcon } from './BrandIcons';
+import { resumeConfig } from '../portfolioConfig';
 
-gsap.registerPlugin(ScrollTrigger);
+const roles = [
+  'Fresher Full-Stack Developer',
+  'Junior Web Developer',
+  'Open to Frontend & Backend Roles',
+];
 
-const roles = ['Software Engineer', 'Full-Stack Developer', 'Problem Solver', 'Creative Thinker'];
+const highlights = [
+  {
+    Icon: GraduationCap,
+    value: 'Recent graduate',
+    label: 'Software Engineering',
+  },
+  {
+    Icon: Code2,
+    value: 'Full-stack',
+    label: 'Primary focus',
+  },
+  {
+    Icon: Layers3,
+    value: 'Project-based',
+    label: 'Hands-on experience',
+  },
+  {
+    Icon: BriefcaseBusiness,
+    value: 'Open to work',
+    label: 'Fresher / junior roles',
+  },
+];
 
 const Hero = () => {
-  const containerRef = useRef(null);
   const [roleIndex, setRoleIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const cardRotateX = useSpring(
+    useTransform(pointerY, [-0.5, 0.5], [5, -5]),
+    { stiffness: 180, damping: 24, mass: 0.35 },
+  );
+  const cardRotateY = useSpring(
+    useTransform(pointerX, [-0.5, 0.5], [-6, 6]),
+    { stiffness: 180, damping: 24, mass: 0.35 },
+  );
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end start'],
-  });
+  const handleCardMove = (event) => {
+    if (reduceMotion || event.pointerType !== 'mouse') return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5);
+    pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5);
+  };
 
-  const treesY = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const fogOpacity = useTransform(scrollYProgress, [0, 0.5], [0.2, 0.8]);
-  const textY = useTransform(scrollYProgress, [0, 0.5], [0, -60]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
+  const resetCard = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   useEffect(() => {
-    const interval = setInterval(() => setRoleIndex((p) => (p + 1) % roles.length), 3000);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.hero-mt-1', { y: 40 }, { y: -30, ease: 'none', scrollTrigger: { trigger: containerRef.current, start: 'top top', end: 'bottom top', scrub: 1 } });
-      gsap.fromTo('.hero-mt-2', { y: 20 }, { y: -50, ease: 'none', scrollTrigger: { trigger: containerRef.current, start: 'top top', end: 'bottom top', scrub: 1 } });
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
+    if (reduceMotion) return undefined;
+    const interval = window.setInterval(
+      () => setRoleIndex((current) => (current + 1) % roles.length),
+      3200,
+    );
+    return () => window.clearInterval(interval);
+  }, [reduceMotion]);
 
   return (
-    <section id="hero" ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #e0f2fe 0%, #ecfdf5 35%, #f2f7f4 70%, #dcfce7 100%)' }}>
+    <section
+      id="hero"
+      className="editorial-grid relative min-h-[100svh] overflow-hidden bg-[#f6fcf4] px-5 pb-28 pt-28 sm:px-6 md:pb-20 md:pt-32"
+    >
+      <div className="absolute inset-x-0 top-0 h-px bg-[#286b43]/10" />
+      <div className="absolute -left-24 top-20 h-72 w-72 rounded-full bg-[#dff3d7]/65 blur-3xl" />
+      <div className="absolute -right-28 top-20 h-80 w-80 rounded-full border border-[#4c9361]/12 bg-[#e6f7df]/45 shadow-[inset_0_0_80px_rgba(111,178,112,0.12)] sm:h-[28rem] sm:w-[28rem]" />
+      <div className="absolute -right-10 top-40 h-48 w-48 rounded-full border border-[#4c9361]/14 sm:h-64 sm:w-64" />
 
-      {/* 3D WebGL Scene */}
-      <HeroScene />
-
-      {/* Sun glow / sky light */}
-      <div className="absolute inset-0 z-[1]" style={{
-        background: 'radial-gradient(circle at 50% 20%, rgba(254,240,138,0.4) 0%, transparent 60%), radial-gradient(circle at 10% 30%, rgba(134,239,172,0.2) 0%, transparent 50%)'
-      }} />
-
-      {/* Parallax Mountains (Light Theme Colors) */}
-      <div className="hero-mt-1 absolute bottom-0 left-0 right-0 z-[5]" style={{ height: '35%' }}>
-        <svg viewBox="0 0 1440 400" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
-          <defs>
-            <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#6ee7b7" stopOpacity="0.8" />
-            </linearGradient>
-          </defs>
-          <path d="M0,400 L0,280 Q120,140 240,220 Q360,80 480,190 Q600,40 720,160 Q840,60 960,140 Q1080,30 1200,120 Q1320,70 1440,180 L1440,400Z" fill="url(#m1)" />
-        </svg>
-      </div>
-      <div className="hero-mt-2 absolute bottom-0 left-0 right-0 z-[6]" style={{ height: '28%' }}>
-        <svg viewBox="0 0 1440 300" preserveAspectRatio="none" className="absolute bottom-0 w-full h-full">
-          <defs>
-            <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#34d399" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#059669" stopOpacity="0.9" />
-            </linearGradient>
-          </defs>
-          <path d="M0,300 L0,220 Q180,90 360,180 Q540,40 720,140 Q900,20 1080,110 Q1260,50 1440,150 L1440,300Z" fill="url(#m2)" />
-        </svg>
-      </div>
-
-      {/* Fresh Green Trees */}
-      <motion.div style={{ y: treesY }} className="absolute bottom-0 left-0 right-0 z-[7]">
-        <svg viewBox="0 0 1440 180" preserveAspectRatio="none" className="w-full" style={{ height: '160px' }}>
-          <path d="M20,180 L40,70 L60,180Z" fill="#1b4332" />
-          <path d="M50,180 L75,35 L100,180Z" fill="#2d6a4f" />
-          <path d="M100,180 L125,55 L150,180Z" fill="#40916c" />
-          <path d="M190,180 L210,60 L230,180Z" fill="#1b4332" />
-          <path d="M280,180 L310,25 L340,180Z" fill="#2d6a4f" />
-          <path d="M400,180 L430,40 L460,180Z" fill="#40916c" />
-          <path d="M560,180 L590,20 L620,180Z" fill="#1b4332" />
-          <path d="M700,180 L730,30 L760,180Z" fill="#2d6a4f" />
-          <path d="M850,180 L880,15 L910,180Z" fill="#40916c" />
-          <path d="M1000,180 L1030,35 L1060,180Z" fill="#1b4332" />
-          <path d="M1100,180 L1130,25 L1160,180Z" fill="#2d6a4f" />
-          <path d="M1250,180 L1280,40 L1310,180Z" fill="#40916c" />
-          <path d="M1370,180 L1400,30 L1430,180Z" fill="#1b4332" />
-          <rect x="0" y="165" width="1440" height="20" fill="#132a13" />
-        </svg>
-      </motion.div>
-
-      {/* Sunlit Fog / Morning Mist */}
-      <motion.div style={{ opacity: fogOpacity }} className="absolute bottom-[10%] left-0 right-0 z-[8] h-32">
-        <div className="fog-layer" style={{ background: 'radial-gradient(ellipse at center, rgba(255,255,255,0.9) 0%, transparent 80%)' }} />
-      </motion.div>
-
-      {/* ===== CONTENT ===== */}
-      <motion.div style={{ y: textY, opacity: textOpacity }}
-        className="relative z-[10] px-4 w-full max-w-6xl mx-auto">
-
-        <div className="grid lg:grid-cols-5 gap-8 items-center">
-          {/* Main Text Content */}
-          <div className="lg:col-span-3 text-center lg:text-left">
-            <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2, delay: 0.3 }}>
-              <span className="inline-block py-2 px-6 rounded-full text-sm mb-6 font-semibold"
-                style={{ background: 'rgba(79,119,45,0.08)', border: '1px solid rgba(79,119,45,0.2)', color: '#4f772d', boxShadow: '0 4px 15px rgba(79,119,45,0.06)' }}>
-                🌿 Welcome to my Forest
-              </span>
-            </motion.div>
-
-            <motion.h1 initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.4, delay: 0.5 }}
-              className="text-5xl sm:text-6xl md:text-8xl font-black mb-4 tracking-tighter leading-[0.9]"
-              style={{ fontFamily: "'Playfair Display', serif" }}>
-              <span className="text-[#132a13]">Nguyễn</span><br />
-              <span style={{ background: 'linear-gradient(135deg, #31572c 0%, #4f772d 30%, #e67e22 70%, #0ea5e9 100%)', backgroundSize: '200% auto', WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent', animation: 'shimmer 5s linear infinite' }}>Tấn Tài</span>
-            </motion.h1>
-
-            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.7 }} className="h-9 mb-8 flex items-center lg:justify-start justify-center overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.h2 key={roleIndex}
-                  initial={{ y: 30, opacity: 0, filter: 'blur(8px)' }}
-                  animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-                  exit={{ y: -30, opacity: 0, filter: 'blur(8px)' }}
-                  transition={{ duration: 0.5 }}
-                  className="text-lg md:text-xl font-bold tracking-widest uppercase" style={{ color: '#4f772d' }}>
-                  {roles[roleIndex]}
-                </motion.h2>
-              </AnimatePresence>
-            </motion.div>
-
-            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.9 }} className="flex flex-col sm:flex-row lg:justify-start justify-center gap-4">
-              <a href="#contact" className="group px-8 py-3.5 rounded-full font-bold text-white hover:scale-105 transition-all hover:shadow-[0_8px_30px_rgba(79,119,45,0.3)]"
-                style={{ background: 'linear-gradient(135deg, #4f772d, #90a955)' }}>
-                <span className="flex items-center justify-center gap-2">🌱 Contact Me</span>
-              </a>
-              <a href="#projects" className="px-8 py-3.5 rounded-full font-bold hover:scale-105 transition-all text-[#4f772d]"
-                style={{ border: '2px solid rgba(79,119,45,0.3)', background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(10px)' }}>🌲 View Projects</a>
-            </motion.div>
-
-            {/* Social Links */}
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}
-              className="flex lg:justify-start justify-center gap-3 mt-6">
-              {[
-                { href: 'https://github.com/tainguyen4567', label: 'GitHub', d: 'M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z' },
-                { href: 'https://gitlab.com/tainguyen4567', label: 'GitLab', d: 'M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 01-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 014.82 2a.43.43 0 01.58 0c.05.05.09.11.11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0118.6 2a.43.43 0 01.58 0c.05.05.09.11.11.18l2.44 7.51L23 13.45a.84.84 0 01-.35.94z' },
-              ].map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" title={s.label}
-                  className="w-11 h-11 rounded-xl flex items-center justify-center text-gray-700 transition-all duration-300 hover:scale-110 hover:text-[#4f772d]"
-                  style={{ background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(79,119,45,0.15)', boxShadow: '0 4px 10px rgba(0,0,0,0.03)' }}>
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d={s.d} /></svg>
-                </a>
-              ))}
-            </motion.div>
+      <div className="relative mx-auto grid min-h-[calc(100svh-13rem)] max-w-7xl items-center gap-14 lg:grid-cols-12 lg:gap-10">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7"
+        >
+          <div className="mb-8 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em] text-[#4b7758]">
+            <span className="h-px w-10 bg-[#4b7758]" />
+            Fresher Developer · Full-Stack Portfolio
           </div>
 
-          {/* Right Side Info Cards */}
-          <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1.2, delay: 1 }}
-            className="lg:col-span-2 hidden lg:flex flex-col gap-4">
-            {[
-              { icon: '🎓', title: 'FPT University', sub: 'Software Engineering • Year 4', color: '#4f772d' },
-              { icon: '🚀', title: '3+ Projects', sub: 'MeGo • SmartFinance AI • Co-Fitness', color: '#0ea5e9' },
-              { icon: '🛠️', title: '30+ Technologies', sub: 'React • Node.js • MongoDB • Docker', color: '#e67e22' },
-              { icon: '🌍', title: 'Bilingual', sub: 'English (Proficient) • Japanese (N5)', color: '#90a955' },
-            ].map((card, i) => (
-              <motion.div key={i}
-                initial={{ opacity: 0, x: 40, rotateY: -15 }}
-                animate={{ opacity: 1, x: 0, rotateY: 0 }}
-                transition={{ delay: 1.2 + i * 0.15, duration: 0.7, type: 'spring' }}
-                className="flex items-center gap-4 p-4 rounded-2xl group cursor-default transition-all duration-300 hover:-translate-x-1"
-                style={{ background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(79,119,45,0.12)', backdropFilter: 'blur(10px)', boxShadow: '0 10px 30px rgba(79,119,45,0.04)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${card.color}60`; e.currentTarget.style.boxShadow = `0 8px 30px ${card.color}15`; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(79,119,45,0.12)'; e.currentTarget.style.boxShadow = 'none'; }}>
-                <div className="text-2xl w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: `${card.color}10` }}>{card.icon}</div>
-                <div>
-                  <div className="text-[#132a13] font-bold text-sm">{card.title}</div>
-                  <div className="text-gray-600 text-xs mt-0.5">{card.sub}</div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </motion.div>
+          <h1
+            className="max-w-4xl text-[clamp(4rem,12vw,8.6rem)] font-semibold leading-[0.84] tracking-[-0.055em] text-[#173d2a]"
+            style={{ fontFamily: 'var(--font-serif)' }}
+          >
+            Nguyễn
+            <span className="block pl-[0.22em] italic text-[#4f8a5e]">Tấn Tài</span>
+          </h1>
 
-      {/* Scroll indicator */}
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[10] flex flex-col items-center gap-2">
-        <span className="text-gray-600 text-[10px] tracking-[0.3em] uppercase font-bold">Explore</span>
-        <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 2.5, repeat: Infinity }}
-          className="w-5 h-9 rounded-full flex justify-center pt-2" style={{ border: '2px solid rgba(79,119,45,0.4)' }}>
-          <motion.div animate={{ opacity: [0.3, 1, 0.3], height: ['4px', '8px', '4px'] }}
-            transition={{ duration: 2.5, repeat: Infinity }} className="w-1 rounded-full" style={{ background: '#4f772d' }} />
+          <div className="mt-8 flex min-h-8 items-center gap-3 text-sm font-bold uppercase tracking-[0.18em] text-[#315c40] sm:text-base">
+            <Code2 className="h-4 w-4" strokeWidth={1.8} />
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={roleIndex}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28 }}
+              >
+                {roles[roleIndex]}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#587060] sm:text-lg">
+            I am a recent Software Engineering graduate with hands-on experience
+            building full-stack projects. I enjoy learning new technologies, solving
+            practical problems, and improving my work through feedback. I am open to
+            full-stack, frontend, or backend-focused web roles.
+          </p>
+
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              href="#projects"
+              className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-full bg-[#1f6540] px-7 py-3.5 text-sm font-bold text-white shadow-[0_14px_30px_rgba(31,101,64,0.2)] transition hover:-translate-y-0.5 hover:bg-[#28784b]"
+            >
+              View selected work
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex min-h-13 items-center justify-center gap-3 rounded-full border border-[#2d7047]/20 bg-white/65 px-7 py-3.5 text-sm font-bold text-[#173d2a] transition hover:border-[#2d7047]/40 hover:bg-white"
+            >
+              <Mail className="h-4 w-4" />
+              Discuss an opportunity
+            </a>
+            {resumeConfig.isAvailable ? (
+              <a
+                href={resumeConfig.href}
+                download={resumeConfig.downloadName}
+                className="inline-flex min-h-13 items-center justify-center gap-3 rounded-full border border-[#2d7047]/20 bg-[#e3f2e4]/70 px-7 py-3.5 text-sm font-bold text-[#245e3b] transition hover:-translate-y-0.5 hover:border-[#2d7047]/40 hover:bg-white"
+              >
+                <Download className="h-4 w-4" />
+                Download resume
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                title="The resume is being prepared and will be available here soon."
+                className="inline-flex min-h-13 cursor-default items-center justify-center gap-3 rounded-full border border-dashed border-[#2d7047]/18 bg-[#e3f2e4]/45 px-7 py-3.5 text-sm font-bold text-[#587563]"
+              >
+                <FileText className="h-4 w-4" />
+                Resume coming soon
+              </span>
+            )}
+          </div>
+
+          <div className="mt-8 flex items-center gap-3">
+            <span className="mr-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#6c8272]">
+              Find me
+            </span>
+            {[
+              {
+                href: 'https://github.com/tainguyen4567',
+                label: 'GitHub',
+                Icon: GitHubIcon,
+              },
+              {
+                href: 'https://gitlab.com/tainguyen4567',
+                label: 'GitLab',
+                Icon: GitLabIcon,
+              },
+            ].map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="grid h-11 w-11 place-items-center rounded-full border border-[#2d7047]/16 bg-white/45 text-[#245e3b] transition hover:border-[#2d7047]/40 hover:bg-[#1f6540] hover:text-white"
+              >
+                <Icon className="h-[18px] w-[18px]" />
+              </a>
+            ))}
+          </div>
         </motion.div>
-      </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 28 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="relative lg:col-span-5"
+          onPointerMove={handleCardMove}
+          onPointerLeave={resetCard}
+          style={{
+            rotateX: reduceMotion ? 0 : cardRotateX,
+            rotateY: reduceMotion ? 0 : cardRotateY,
+            transformPerspective: 1200,
+            transformStyle: 'preserve-3d',
+          }}
+        >
+          <div className="hero-nature-halo" aria-hidden="true" />
+          <div className="hero-leaf-slot hero-leaf-slot-one" aria-hidden="true">
+            <motion.span
+              className="hero-nature-leaf"
+              animate={reduceMotion ? undefined : { rotate: [-5, 7, -5], y: [-5, 5, -5] }}
+              transition={{ duration: 5.6, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          </div>
+          <div className="hero-leaf-slot hero-leaf-slot-two" aria-hidden="true">
+            <motion.span
+              className="hero-nature-leaf"
+              animate={reduceMotion ? undefined : { rotate: [4, -8, 4], y: [4, -5, 4] }}
+              transition={{ duration: 6.4, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          </div>
+          <div className="hero-leaf-slot hero-leaf-slot-three" aria-hidden="true">
+            <motion.span
+              className="hero-nature-leaf"
+              animate={reduceMotion ? undefined : { rotate: [-3, 8, -3], y: [-3, 4, -3] }}
+              transition={{ duration: 4.9, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          </div>
+
+          <div
+            className="relative mx-auto max-w-[460px]"
+            style={{ transform: 'translateZ(30px)' }}
+          >
+            <div className="absolute -left-4 top-8 hidden h-full w-full rounded-[2rem] border border-[#43855a]/14 bg-[#e7f5e7]/25 sm:block" />
+            <div className="relative overflow-hidden rounded-[2rem] border border-[#3f8055]/16 bg-[#def0df] p-2 shadow-[0_30px_90px_rgba(50,119,71,0.16)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.55rem] bg-[#d6e9d6]">
+                <img
+                  src="/profile.jpg"
+                  alt="Portrait of Nguyễn Tấn Tài"
+                  width="683"
+                  height="1024"
+                  fetchPriority="high"
+                  className="h-full w-full object-cover object-top grayscale-[28%] contrast-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#153a27]/68 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-7">
+                  <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
+                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                    Open to junior software development roles
+                  </div>
+                  <p
+                    className="text-2xl font-semibold"
+                    style={{ fontFamily: 'var(--font-serif)' }}
+                  >
+                    Ready to learn,
+                    <br />
+                    build, and grow with a team.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="relative mx-auto mt-5 grid max-w-[460px] grid-cols-2 gap-3"
+            style={{ transform: 'translateZ(14px)' }}
+          >
+            {highlights.map(({ Icon, value, label }) => (
+              <div
+                key={label}
+                className="flex items-center gap-3 rounded-2xl border border-[#32754b]/12 bg-white/75 p-3.5 shadow-[0_10px_26px_rgba(48,112,68,0.07)] backdrop-blur-sm"
+              >
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#32754b]/14 bg-[#edf8ed] text-[#286642]">
+                  <Icon className="h-4 w-4" strokeWidth={1.8} />
+                </div>
+                <div>
+                  <div className="text-sm font-extrabold text-[#173d2a]">{value}</div>
+                  <div className="text-[10px] font-medium text-[#6a806f]">{label}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-3 text-[9px] font-bold uppercase tracking-[0.3em] text-[#66816e] md:flex">
+        <span>Scroll to explore</span>
+        <span className="h-px w-12 bg-[#2d7047]/25" />
+      </div>
     </section>
   );
 };

@@ -1,149 +1,231 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin } from 'lucide-react';
-import ParticleCanvas from './ParticleCanvas';
-import { ContactScene } from './Scene3D';
+import {
+  ArrowUpRight,
+  BriefcaseBusiness,
+  CalendarCheck2,
+  CheckCircle2,
+  LayoutDashboard,
+  Mail,
+  MapPin,
+  Phone,
+} from 'lucide-react';
+import { GitHubIcon, GitLabIcon } from './BrandIcons';
 
-const Contact = () => {
-  return (
-    <section id="contact" className="relative py-32 px-4 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #f2f7f4 0%, #e8f5e9 30%, #e0f2fe 60%, #f2f7f4 100%)' }}>
+const contactItems = [
+  {
+    Icon: Phone,
+    label: 'Phone',
+    value: '0772 141 046',
+    href: 'tel:0772141046',
+  },
+  {
+    Icon: Mail,
+    label: 'Email',
+    value: 'tantainguyen5342@gmail.com',
+    href: 'mailto:tantainguyen5342@gmail.com',
+  },
+  {
+    Icon: MapPin,
+    label: 'Location',
+    value: 'Trà Ôn, Vĩnh Long, Vietnam',
+  },
+];
 
-      {/* 3D Background */}
-      <div className="absolute inset-0 opacity-20">
-        <ContactScene />
-      </div>
+const careerPreferences = [
+  {
+    Icon: BriefcaseBusiness,
+    label: 'Target role',
+    value: 'Fresher Full-Stack Developer',
+  },
+  {
+    Icon: LayoutDashboard,
+    label: 'Work type',
+    value: 'Full-time',
+  },
+  {
+    Icon: CalendarCheck2,
+    label: 'Availability',
+    value: 'Available to interview',
+  },
+];
 
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[300px] h-[300px] rounded-full z-0"
-        style={{ background: 'radial-gradient(circle, rgba(230,126,34,0.06) 0%, transparent 60%)', filter: 'blur(50px)' }} />
+const Contact = () => (
+  <section id="contact" className="journey-section relative overflow-hidden bg-[#e2f3e6] px-5 pb-28 pt-24 text-[#173d2a] sm:px-6 md:pb-16 md:pt-32">
+    <div className="absolute -left-24 top-12 h-72 w-72 rounded-full bg-[#c4e8c5]/65 blur-3xl" />
+    <div className="absolute -right-28 bottom-10 h-96 w-96 rounded-full border border-[#43885a]/10 bg-[#f5fff2]/40" />
+    <motion.div
+      aria-hidden="true"
+      className="contact-rising-leaf"
+      initial={{ opacity: 0, y: 90, rotate: 48 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 28 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+    />
 
-      <ParticleCanvas mode="fireflies" density={15} />
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <h2 className="text-4xl md:text-6xl font-bold mb-4 text-center" style={{ fontFamily: "'Playfair Display', serif" }}>
-            <span style={{ color: '#e67e22' }}>05.</span> <span className="text-[#132a13]">Get In Touch</span> <span className="text-3xl">🌙</span>
+    <div className="relative mx-auto max-w-7xl">
+      <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
+        <motion.div
+          initial={{ opacity: 0, x: -34 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.22 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7"
+        >
+          <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.22em] text-[#52775e]">
+            <span>C</span>
+            <span className="h-px w-10 bg-[#36794d]/25" />
+            <span>Contact</span>
+          </div>
+          <h2
+            className="mt-7 max-w-3xl text-5xl font-semibold leading-[0.95] tracking-[-0.045em] sm:text-6xl md:text-7xl"
+            style={{ fontFamily: 'var(--font-serif)' }}
+          >
+            Let’s start
+            <span className="block italic text-[#538763]">a conversation.</span>
           </h2>
-          <p className="text-gray-600 text-center max-w-md mx-auto mb-14 text-base">
-            Let's connect, share ideas, and create wonderful solutions together.
+          <p className="mt-7 max-w-xl text-base leading-8 text-[#597161]">
+            I am primarily looking for a fresher full-stack development role. I am
+            also open to frontend or backend-focused web roles where I can apply my
+            project experience, learn from experienced teammates, and grow through
+            practical work.
           </p>
-        </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 60, rotateX: 8 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-          viewport={{ once: true }} transition={{ duration: 1, type: 'spring', bounce: 0.2 }}
-          style={{ perspective: 1200 }}>
+          <div className="mt-7 grid gap-2 sm:grid-cols-3">
+            {careerPreferences.map(({ Icon, label, value }, index) => (
+              <motion.div
+                key={label}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="rounded-2xl border border-[#34784c]/12 bg-white/45 p-4"
+              >
+                <Icon className="h-4 w-4 text-[#34784c]" strokeWidth={1.7} />
+                <p className="mt-3 text-[8px] font-black uppercase tracking-[0.14em] text-[#718675]">
+                  {label}
+                </p>
+                <p className="mt-1 text-xs font-bold leading-5 text-[#365743]">
+                  {value}
+                </p>
+              </motion.div>
+            ))}
+          </div>
 
-          <div className="relative p-[1.5px] rounded-3xl"
-            style={{ background: 'linear-gradient(135deg, rgba(79,119,45,0.3), rgba(14,165,233,0.2), rgba(230,126,34,0.15), rgba(79,119,45,0.1))' }}>
-            <div className="rounded-3xl relative overflow-hidden"
-              style={{ background: 'rgba(255, 255, 255, 0.75)', backdropFilter: 'blur(20px)' }}>
+          <a
+            href="mailto:tantainguyen5342@gmail.com"
+            className="group mt-9 inline-flex min-h-14 items-center gap-4 rounded-full bg-[#1f6540] px-7 py-4 text-sm font-black text-white shadow-[0_14px_32px_rgba(31,101,64,0.2)] transition hover:-translate-y-0.5 hover:bg-[#28784b]"
+          >
+            Discuss a role
+            <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
 
-              <div className="absolute -top-20 -right-20 w-48 h-48 rounded-full" style={{ background: 'radial-gradient(circle, rgba(79,119,45,0.06), transparent 70%)', filter: 'blur(30px)' }} />
-              <div className="absolute -bottom-20 -left-20 w-48 h-48 rounded-full" style={{ background: 'radial-gradient(circle, rgba(230,126,34,0.05), transparent 70%)', filter: 'blur(30px)' }} />
-
-              <div className="grid md:grid-cols-12 gap-0 relative z-10">
-                {/* Left — Info */}
-                <div className="md:col-span-7 p-8 md:p-12" style={{ borderRight: '1px solid rgba(79,119,45,0.1)' }}>
-                  <h3 className="text-2xl md:text-3xl font-bold mb-4 text-[#132a13]" style={{ fontFamily: "'Playfair Display', serif" }}>
-                    Let's build something{' '}
-                    <span style={{ background: 'linear-gradient(135deg, #4f772d, #0ea5e9, #e67e22)', backgroundSize: '200% auto', WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent', animation: 'shimmer 4s linear infinite' }}>amazing</span>
-                  </h3>
-                  <p className="text-gray-600 mb-8 text-sm leading-relaxed">
-                    I'm actively seeking internship opportunities where I can contribute and grow.
-                    Whether you have a question or a collaboration idea — let's talk!
-                  </p>
-
-                  <div className="space-y-3">
-                    {[
-                      { Icon: Phone, label: '0772 141 046', href: 'tel:0772141046', color: '#4f772d' },
-                      { Icon: Mail, label: 'tantainguyen5342@gmail.com', href: 'mailto:tantainguyen5342@gmail.com', color: '#0ea5e9' },
-                      { Icon: MapPin, label: 'Tra On, Vinh Long Province', href: null, color: '#e67e22' },
-                    ].map((item) => {
-                      const Tag = item.href ? 'a' : 'div';
-                      return (
-                        <Tag key={item.label} {...(item.href ? { href: item.href } : {})}
-                          className="flex items-center gap-3 p-3 rounded-xl text-gray-700 transition-all duration-300 group"
-                          style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(79,119,45,0.1)' }}
-                          onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${item.color}30`; e.currentTarget.style.background = `${item.color}05`; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(79,119,45,0.1)'; e.currentTarget.style.background = 'rgba(255,255,255,0.9)'; }}>
-                          <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                            style={{ background: `${item.color}10`, border: `1px solid ${item.color}15` }}>
-                            <item.Icon className="w-4 h-4" style={{ color: item.color }} />
-                          </div>
-                          <span className="text-sm font-bold group-hover:text-[#4f772d] transition-colors break-all">{item.label}</span>
-                        </Tag>
-                      );
-                    })}
-                  </div>
-
-                  {/* Social */}
-                  <div className="flex gap-2.5 mt-6">
-                    {[
-                      { href: 'https://github.com/tainguyen4567', label: 'GitHub', d: 'M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z' },
-                      { href: 'https://gitlab.com/tainguyen4567', label: 'GitLab', d: 'M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 01-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 014.82 2a.43.43 0 01.58 0c.05.05.09.11.11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0118.6 2a.43.43 0 01.58 0c.05.05.09.11.11.18l2.44 7.51L23 13.45a.84.84 0 01-.35.94z' },
-                    ].map((s) => (
-                      <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" title={s.label}
-                        className="w-10 h-10 rounded-lg flex items-center justify-center text-gray-700 transition-all duration-300 hover:scale-110 hover:text-[#4f772d]"
-                        style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(79,119,45,0.12)' }}>
-                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d={s.d} /></svg>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right — CTA + Availability */}
-                <div className="md:col-span-5 p-8 md:p-12 flex flex-col items-center justify-center gap-6 text-center">
-                  {/* Availability badge */}
-                  <motion.div animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 3, repeat: Infinity }}
-                    className="flex items-center gap-2 py-2 px-5 rounded-full text-sm font-semibold"
-                    style={{ background: 'rgba(79,119,45,0.08)', border: '1px solid rgba(79,119,45,0.2)' }}>
-                    <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#4f772d', boxShadow: '0 0 8px #4f772d' }} />
-                    <span style={{ color: '#4f772d' }}>Available for Internship</span>
-                  </motion.div>
-
-                  <p className="text-gray-600 text-sm">
-                    Ready to join your team and contribute from day one. Let's connect!
-                  </p>
-
-                  <a href="mailto:tantainguyen5342@gmail.com"
-                    className="group relative inline-flex h-14 items-center justify-center overflow-hidden rounded-2xl px-10 font-bold text-white w-full transition-all duration-300 hover:scale-105"
-                    style={{ background: 'linear-gradient(135deg, #4f772d, #90a955)', boxShadow: '0 8px 25px rgba(79,119,45,0.2)' }}
-                    onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 12px 40px rgba(79,119,45,0.3)'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.boxShadow = '0 8px 25px rgba(79,119,45,0.2)'; }}>
-                    <div className="absolute inset-0 flex h-full w-full justify-center [transform:skew(-12deg)_translateX(-100%)] group-hover:duration-1000 group-hover:[transform:skew(-12deg)_translateX(100%)]">
-                      <div className="relative h-full w-16 bg-white/20" />
-                    </div>
-                    <span className="flex items-center gap-2 text-base relative z-10">🌿 Say Hello</span>
-                  </a>
-
-                  <span className="text-gray-600 text-xs">Response within 24h ✨</span>
-
-                  {/* Quick links */}
-                  <div className="w-full pt-4 space-y-2" style={{ borderTop: '1px solid rgba(79,119,45,0.1)' }}>
-                    <span className="text-gray-500 text-[10px] font-bold uppercase tracking-wider">Quick Links</span>
-                    <div className="flex flex-wrap justify-center gap-2 mt-2">
-                      {['#about', '#skills', '#projects'].map((link) => (
-                        <a key={link} href={link}
-                          className="text-[11px] font-bold px-3 py-1.5 rounded-full transition-all text-gray-600 hover:text-[#4f772d]"
-                          style={{ background: 'rgba(255,255,255,0.9)', border: '1px solid rgba(79,119,45,0.1)' }}>
-                          {link.replace('#', '').charAt(0).toUpperCase() + link.slice(2)}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="mt-8 flex items-center gap-3 text-xs font-semibold text-[#52725d]">
+            <CheckCircle2 className="h-4 w-4" strokeWidth={1.7} />
+            Usually responds within 24 hours
           </div>
         </motion.div>
 
-        <footer className="mt-20 text-center pb-6">
-          <p className="text-gray-700 text-sm font-semibold">Designed & Built by <span className="text-[#4f772d] font-bold">Nguyễn Tấn Tài</span> 🌿</p>
-          <p className="mt-1 text-gray-500 text-xs font-semibold">Nature-Inspired Portfolio • 2026</p>
-        </footer>
+        <motion.div
+          initial={{ opacity: 0, x: 34 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.18 }}
+          transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5"
+        >
+          <div className="rounded-[1.75rem] border border-[#34784c]/12 bg-white/65 p-5 shadow-[0_22px_60px_rgba(45,111,64,0.08)] backdrop-blur-sm sm:p-7">
+            <p className="mb-6 text-[10px] font-black uppercase tracking-[0.2em] text-[#69806f]">
+              Contact details
+            </p>
+
+            <div className="divide-y divide-[#34784c]/10">
+              {contactItems.map(({ Icon, label, value, href }) => {
+                const Tag = href ? 'a' : 'div';
+                return (
+                  <motion.div
+                    key={label}
+                    initial={{ opacity: 0, x: 18 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{
+                      duration: 0.5,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="py-5 first:pt-0 last:pb-0"
+                  >
+                    <Tag
+                      {...(href ? { href } : {})}
+                      className="group flex items-center gap-4"
+                    >
+                      <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#34784c]/14 bg-[#edf8ed] text-[#2b6b44] transition group-hover:bg-[#2a7649] group-hover:text-white">
+                        <Icon className="h-[18px] w-[18px]" strokeWidth={1.7} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-[9px] font-black uppercase tracking-[0.16em] text-[#768a7b]">
+                          {label}
+                        </div>
+                        <div className="mt-1 break-words text-sm font-bold text-[#254a34]">
+                          {value}
+                        </div>
+                      </div>
+                    </Tag>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-5 flex gap-3">
+            {[
+              {
+                href: 'https://github.com/tainguyen4567',
+                label: 'GitHub',
+                Icon: GitHubIcon,
+              },
+              {
+                href: 'https://gitlab.com/tainguyen4567',
+                label: 'GitLab',
+                Icon: GitLabIcon,
+              },
+            ].map(({ href, label, Icon }, index) => (
+              <motion.a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-[#34784c]/14 bg-white/45 text-xs font-bold text-[#477055] transition hover:border-[#34784c]/30 hover:bg-white hover:text-[#1f6540]"
+              >
+                <Icon className="h-4 w-4" />
+                {label}
+              </motion.a>
+            ))}
+          </div>
+        </motion.div>
       </div>
-    </section>
-  );
-};
+
+      <motion.footer
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="mt-20 flex flex-col gap-3 border-t border-[#34784c]/12 pt-7 text-[10px] font-bold uppercase tracking-[0.15em] text-[#698170] sm:flex-row sm:items-center sm:justify-between"
+      >
+        <span>Designed and built by Nguyễn Tấn Tài</span>
+        <span>Recent Graduate · Full-Stack Development</span>
+      </motion.footer>
+    </div>
+  </section>
+);
 
 export default Contact;

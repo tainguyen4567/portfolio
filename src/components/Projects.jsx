@@ -1,217 +1,491 @@
-import React, { useRef } from 'react';
-import { motion } from 'framer-motion';
-import ParticleCanvas from './ParticleCanvas';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
+import { useLenis } from 'lenis/react';
+import {
+  ArrowUpRight,
+  BookOpenText,
+  CheckCircle2,
+  ExternalLink,
+  Layers3,
+  Lightbulb,
+  Target,
+  UserRound,
+  Wrench,
+  X,
+} from 'lucide-react';
+import { GitHubIcon, GitLabIcon } from './BrandIcons';
 
-const projectsData = [
+const projects = [
   {
     title: 'MeGo',
-    description: 'A comprehensive vehicle rental platform — my capstone project (đồ án). Features include vehicle listing, booking management, contract handling, violation reporting, and full admin dashboard with role-based access.',
-    image: null,
+    category: 'Capstone · Mobility platform',
+    description:
+      'A full vehicle-rental ecosystem with listings, bookings, contracts, violation reporting, administrative workflows, and role-based access.',
+    image: '/project-mego.jpg',
     tags: ['React', 'Node.js', 'MongoDB', 'Express', 'JWT', 'OAuth'],
     liveUrl: 'https://megofe.vercel.app',
-    featured: true,
-    emoji: '🚗',
-    gradient: 'linear-gradient(135deg, #4f772d, #90a955)',
-    badge: '🎓 Capstone Project',
+    sources: [
+      {
+        label: 'Frontend source',
+        href: 'https://gitlab.com/tainguyen4567/megofe',
+        provider: 'gitlab',
+      },
+      {
+        label: 'Backend source',
+        href: 'https://gitlab.com/tainguyen4567/megobe',
+        provider: 'gitlab',
+      },
+    ],
+    role: 'Full-stack project contributor',
+    problem:
+      'Vehicle rental involves many connected steps, including discovery, booking, contracts, user roles, and issue reporting. The project brings these flows into one structured platform.',
+    contributions: [
+      'Implemented responsive vehicle discovery and booking interfaces.',
+      'Worked with authentication, role-based access, contracts, and violation reporting.',
+      'Connected frontend workflows with APIs and MongoDB data.',
+    ],
+    challenge:
+      'Keeping multi-role booking states understandable while several workflows depend on the same rental record.',
+    takeaway:
+      'I learned to divide a large workflow into smaller states, reusable components, and clearer API interactions.',
   },
   {
     title: 'SmartFinance AI',
-    description: 'An intelligent AI-powered finance tracking platform with Google OAuth, transaction management, spending analytics, smart budgeting, and privacy mode for secure financial management.',
-    image: null,
+    category: 'Fintech · AI-assisted product',
+    description:
+      'A private financial workspace for transaction management, spending analytics, intelligent budgeting, Google OAuth, and focused decision-making.',
+    image: '/project-smartfinance.jpg',
     tags: ['React', 'Node.js', 'MongoDB', 'AI', 'OAuth'],
     liveUrl: 'https://smart-finance-ai-nu.vercel.app/',
-    featured: true,
-    emoji: '💰',
-    gradient: 'linear-gradient(135deg, #e67e22, #fbbf24)',
-    badge: '🤖 AI-Powered',
+    sources: [
+      {
+        label: 'View source code',
+        href: 'https://github.com/tainguyen4567/SmartFinanceAI',
+        provider: 'github',
+      },
+    ],
+    role: 'Full-stack project developer',
+    problem:
+      'Personal finance data can become difficult to understand when transactions, budgets, and spending patterns are managed separately.',
+    contributions: [
+      'Built transaction management, spending summaries, and budgeting interfaces.',
+      'Integrated Google OAuth and protected user-specific financial data.',
+      'Explored AI-assisted suggestions as part of the budgeting workflow.',
+    ],
+    challenge:
+      'Presenting financial information clearly without making everyday actions feel complicated.',
+    takeaway:
+      'I gained practical experience with data visualization, private user flows, and turning raw records into useful summaries.',
   },
   {
     title: 'Co-Fitness',
-    description: 'A comprehensive fitness platform with workout tracking, exercise planning, and a beautiful responsive UI designed for fitness enthusiasts to track progress and achieve goals.',
-    image: '/cofitness-preview.png',
+    category: 'Health tech · Training platform',
+    description:
+      'A responsive fitness product for planning workouts, tracking exercise activity, following progress, and building sustainable training routines.',
+    image: '/project-cofitness.jpg',
     tags: ['React', 'Node.js', 'MongoDB', 'TypeScript'],
     liveUrl: 'https://co-fitness-fe-sztj.vercel.app/',
-    featured: true,
-    emoji: '💪',
-    gradient: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
-    badge: '⭐ Featured',
+    sources: [
+      {
+        label: 'Frontend source',
+        href: 'https://gitlab.com/tainguyen4567/co-fitness_fe',
+        provider: 'gitlab',
+      },
+      {
+        label: 'Backend source',
+        href: 'https://gitlab.com/tainguyen4567/co-fitness_be',
+        provider: 'gitlab',
+      },
+    ],
+    role: 'Full-stack project developer',
+    problem:
+      'Workout plans and exercise history need to remain easy to access during training, especially on smaller mobile screens.',
+    contributions: [
+      'Created responsive workout planning and activity tracking flows.',
+      'Worked with exercise records, progress views, and reusable TypeScript components.',
+      'Connected the interface with backend APIs and persistent user data.',
+    ],
+    challenge:
+      'Designing tracking interactions that remain quick and readable while users are actively exercising.',
+    takeaway:
+      'I improved my TypeScript workflow and learned to prioritize mobile usability for task-focused interfaces.',
   },
 ];
 
-const ProjectCard = ({ project, index }) => {
-  const cardRef = useRef(null);
+const CaseStudyModal = ({ project, onClose }) => {
+  const lenis = useLenis();
 
-  const handleMouseMove = (e) => {
-    const card = cardRef.current;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    card.style.transform = `perspective(1200px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) scale3d(1.02, 1.02, 1.02)`;
-    const shine = card.querySelector('.card-shine');
-    if (shine) {
-      shine.style.background = `radial-gradient(circle at ${e.clientX - rect.left}px ${e.clientY - rect.top}px, rgba(79,119,45,0.06) 0%, transparent 60%)`;
-      shine.style.opacity = '1';
-    }
-  };
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
 
-  const handleMouseLeave = () => {
-    if (cardRef.current) {
-      cardRef.current.style.transform = 'perspective(1200px) rotateY(0) rotateX(0) scale3d(1, 1, 1)';
-      const shine = cardRef.current.querySelector('.card-shine');
-      if (shine) shine.style.opacity = '0';
-    }
-  };
+    lenis?.stop();
+    document.addEventListener('keydown', handleKeyDown);
 
-  const isEven = index % 2 === 0;
+    return () => {
+      lenis?.start();
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [lenis, onClose]);
 
-  return (
+  return createPortal(
     <motion.div
-      initial={{ opacity: 0, y: 80, rotateX: 5 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.9, delay: index * 0.15, type: 'spring', bounce: 0.25 }}
+      className="fixed inset-0 z-[10000] flex items-end justify-center bg-[#102c1d]/55 p-0 backdrop-blur-md sm:items-center sm:p-5"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
-      <div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="relative rounded-3xl overflow-hidden group"
-        style={{
-          background: 'rgba(255, 255, 255, 0.75)',
-          border: '1px solid rgba(79, 119, 45, 0.15)',
-          backdropFilter: 'blur(20px)',
-          transition: 'transform 0.12s ease-out, box-shadow 0.5s ease, border-color 0.5s ease',
-          transformStyle: 'preserve-3d',
-          boxShadow: '0 20px 50px rgba(0,0,0,0.03)',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.boxShadow = '0 30px 60px rgba(79,119,45,0.06), 0 0 40px rgba(79,119,45,0.04)';
-          e.currentTarget.style.borderColor = 'rgba(79,119,45,0.3)';
-        }}
-        onMouseOut={(e) => {
-          e.currentTarget.style.boxShadow = '0 20px 50px rgba(0,0,0,0.03)';
-          e.currentTarget.style.borderColor = 'rgba(79, 119, 45, 0.15)';
-        }}
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-study-title"
+        data-lenis-prevent
+        initial={{ opacity: 0, y: 54, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 34, scale: 0.98 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        className="case-study-panel relative max-h-[92svh] w-full max-w-5xl overflow-y-auto rounded-t-[2rem] border border-white/50 bg-[#f7fcf5] shadow-[0_35px_120px_rgba(11,45,26,0.3)] sm:rounded-[2rem]"
       >
-        <div className="card-shine absolute inset-0 z-30 pointer-events-none opacity-0 transition-opacity duration-300" />
+        <button
+          type="button"
+          onClick={onClose}
+          autoFocus
+          aria-label="Close case study"
+          className="absolute right-4 top-4 z-20 grid h-11 w-11 place-items-center rounded-full border border-white/45 bg-[#173d2a]/70 text-white backdrop-blur-md transition hover:rotate-6 hover:bg-[#173d2a]"
+        >
+          <X className="h-5 w-5" />
+        </button>
 
-        <div className="absolute top-6 right-6 z-20">
-          <span className="text-white text-xs font-bold py-2 px-5 rounded-full"
-            style={{ background: project.gradient, boxShadow: '0 4px 15px rgba(0,0,0,0.1)' }}>
-            {project.badge}
-          </span>
+        <div className="relative h-56 overflow-hidden sm:h-72">
+          <img
+            src={project.image}
+            alt=""
+            width="1440"
+            height="960"
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#153a27]/75 via-[#153a27]/10 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-9">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/70">
+              {project.category}
+            </p>
+            <h2
+              id="case-study-title"
+              className="mt-2 text-4xl font-semibold sm:text-5xl"
+              style={{ fontFamily: 'var(--font-serif)' }}
+            >
+              {project.title}
+            </h2>
+          </div>
         </div>
 
-        <div className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}>
-          {/* Visual */}
-          <div className="relative lg:w-1/2 h-64 lg:h-auto min-h-[280px] overflow-hidden flex items-center justify-center"
-            style={{ background: 'rgba(79, 119, 45, 0.03)' }}>
-            {project.image ? (
-              <>
-                <div className="absolute inset-0 z-10 opacity-0 lg:opacity-100"
-                  style={{ background: isEven ? 'linear-gradient(to right, transparent 60%, rgba(255,255,255,0.95))' : 'linear-gradient(to left, transparent 60%, rgba(255,255,255,0.95))' }} />
-                <img src={project.image} alt={project.title}
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
-              </>
-            ) : (
-              <div className="relative flex items-center justify-center w-full h-full">
-                <motion.div
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-                  className="absolute w-48 h-48 rounded-full"
-                  style={{ background: `conic-gradient(from 0deg, ${project.gradient.includes('#4f772d') ? 'rgba(79,119,45,0.12)' : project.gradient.includes('#e67e22') ? 'rgba(230,126,34,0.12)' : 'rgba(14,165,233,0.12)'}, transparent, ${project.gradient.includes('#4f772d') ? 'rgba(79,119,45,0.12)' : project.gradient.includes('#e67e22') ? 'rgba(230,126,34,0.12)' : 'rgba(14,165,233,0.12)'})`, filter: 'blur(20px)' }}
-                />
-                <motion.span
-                  animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="text-[80px] md:text-[100px] relative z-10 drop-shadow-lg select-none">
-                  {project.emoji}
-                </motion.span>
+        <div className="grid gap-8 p-6 sm:p-9 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-5 lg:col-span-4">
+            {[
+              { Icon: UserRound, label: 'My role', value: project.role },
+              { Icon: Target, label: 'Project focus', value: project.problem },
+            ].map(({ Icon, label, value }) => (
+              <div
+                key={label}
+                className="rounded-2xl border border-[#34784c]/12 bg-[#eaf6eb] p-5"
+              >
+                <Icon className="h-5 w-5 text-[#34784c]" strokeWidth={1.7} />
+                <p className="mt-4 text-[9px] font-black uppercase tracking-[0.16em] text-[#6a806f]">
+                  {label}
+                </p>
+                <p className="mt-2 text-sm leading-6 text-[#365743]">{value}</p>
               </div>
-            )}
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(255,255,255,0.4) 0%, transparent 50%)' }} />
+            ))}
           </div>
 
-          {/* Info */}
-          <div className="lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center relative z-10">
-            <motion.h3
-              className="text-3xl md:text-4xl font-bold text-[#132a13] mb-4 transition-colors duration-300"
-              style={{ fontFamily: "'Playfair Display', serif" }}>
-              <span className="group-hover:opacity-0 transition-opacity duration-300 inline">{project.emoji}</span>{' '}
-              <span className="group-hover:text-[#4f772d] transition-colors duration-300">{project.title}</span>
-            </motion.h3>
-
-            <p className="text-gray-600 text-sm leading-relaxed mb-6">{project.description}</p>
-
-            <div className="flex flex-wrap gap-2 mb-8">
-              {project.tags.map((tag) => (
-                <span key={tag} className="text-[10px] font-bold py-1.5 px-3.5 rounded-full tracking-wider uppercase"
-                  style={{ background: 'rgba(79,119,45,0.06)', border: '1px solid rgba(79,119,45,0.12)', color: '#4f772d' }}>
-                  {tag}
-                </span>
+          <div className="lg:col-span-8">
+            <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.18em] text-[#52765d]">
+              <Wrench className="h-4 w-4" />
+              Main contributions
+            </div>
+            <div className="mt-5 space-y-3">
+              {project.contributions.map((contribution) => (
+                <div
+                  key={contribution}
+                  className="flex gap-3 rounded-2xl border border-[#34784c]/10 bg-white/75 p-4"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#43885a]" />
+                  <p className="text-sm leading-6 text-[#4f6857]">{contribution}</p>
+                </div>
               ))}
             </div>
 
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-              className="group/btn inline-flex items-center gap-3 px-8 py-3.5 rounded-full font-bold text-white hover:scale-105 transition-all duration-300 w-fit"
-              style={{ background: project.gradient, boxShadow: '0 8px 30px rgba(0,0,0,0.1)' }}
-              onMouseEnter={(e) => { e.currentTarget.style.boxShadow = '0 12px 40px rgba(79,119,45,0.2)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.boxShadow = '0 8px 30px rgba(0,0,0,0.1)'; }}>
-              🌐 Live Demo
-              <svg className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </a>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-[#34784c]/12 bg-[#f1f8ef] p-5">
+                <p className="text-[9px] font-black uppercase tracking-[0.16em] text-[#6a806f]">
+                  Main challenge
+                </p>
+                <p className="mt-3 text-sm leading-6 text-[#465f4d]">
+                  {project.challenge}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#34784c]/12 bg-[#f1f8ef] p-5">
+                <Lightbulb className="h-4 w-4 text-[#43885a]" />
+                <p className="mt-3 text-[9px] font-black uppercase tracking-[0.16em] text-[#6a806f]">
+                  What I learned
+                </p>
+                <p className="mt-3 text-sm leading-6 text-[#465f4d]">
+                  {project.takeaway}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-7 flex flex-col gap-3 border-t border-[#34784c]/12 pt-6 sm:flex-row sm:flex-wrap">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1f6540] px-6 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#28784b]"
+              >
+                <ExternalLink className="h-4 w-4" />
+                Open live project
+              </a>
+              {project.sources.map(({ label, href, provider }) => {
+                const SourceIcon = provider === 'github' ? GitHubIcon : GitLabIcon;
+
+                return (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#34784c]/16 bg-white px-6 text-sm font-bold text-[#315e40] transition hover:-translate-y-0.5"
+                >
+                  <SourceIcon className="h-4 w-4" />
+                  {label}
+                </a>
+                );
+              })}
+            </div>
           </div>
         </div>
+      </motion.div>
+    </motion.div>,
+    document.body,
+  );
+};
 
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-          style={{ background: project.gradient }} />
-      </div>
-    </motion.div>
+const ProjectTiltCard = ({ children, index, title }) => {
+  const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const rotateX = useSpring(
+    useTransform(pointerY, [-0.5, 0.5], [3.5, -3.5]),
+    { stiffness: 190, damping: 26, mass: 0.35 },
+  );
+  const rotateY = useSpring(
+    useTransform(pointerX, [-0.5, 0.5], [-4, 4]),
+    { stiffness: 190, damping: 26, mass: 0.35 },
+  );
+
+  const handlePointerMove = (event) => {
+    if (reduceMotion || event.pointerType !== 'mouse') return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const localX = (event.clientX - bounds.left) / bounds.width;
+    const localY = (event.clientY - bounds.top) / bounds.height;
+    pointerX.set(localX - 0.5);
+    pointerY.set(localY - 0.5);
+    event.currentTarget.style.setProperty('--spot-x', `${localX * 100}%`);
+    event.currentTarget.style.setProperty('--spot-y', `${localY * 100}%`);
+    event.currentTarget.style.setProperty('--media-x', `${(0.5 - localX) * 9}px`);
+    event.currentTarget.style.setProperty('--media-y', `${(0.5 - localY) * 7}px`);
+  };
+
+  const resetTilt = (event) => {
+    pointerX.set(0);
+    pointerY.set(0);
+    event.currentTarget.style.setProperty('--spot-x', '50%');
+    event.currentTarget.style.setProperty('--spot-y', '30%');
+    event.currentTarget.style.setProperty('--media-x', '0px');
+    event.currentTarget.style.setProperty('--media-y', '0px');
+  };
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{
+        duration: 0.68,
+        delay: index * 0.08,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      whileHover={reduceMotion ? undefined : { y: -7, scale: 1.012 }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetTilt}
+      aria-label={`${title} project`}
+      style={{
+        rotateX: reduceMotion ? 0 : rotateX,
+        rotateY: reduceMotion ? 0 : rotateY,
+        transformPerspective: 1100,
+      }}
+      className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-[#34784c]/12 bg-[#fbfff9] shadow-[0_14px_36px_rgba(45,111,64,0.05)] transition-[border-color,box-shadow] hover:border-[#34784c]/25 hover:shadow-[0_30px_70px_rgba(45,111,64,0.14)] sm:flex-row lg:flex-col"
+    >
+      <span className="project-card-spotlight" aria-hidden="true" />
+      {children}
+    </motion.article>
   );
 };
 
 const Projects = () => {
+  const [selectedProject, setSelectedProject] = useState(null);
+
   return (
-    <section id="projects" className="relative py-32 px-4 overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #f2f7f4 0%, #e0f7fa 30%, #e1f5fe 60%, #f2f7f4 100%)' }}>
+    <>
+      <section id="projects" className="journey-section relative overflow-hidden bg-[#edf8ee] px-5 py-24 sm:px-6 md:py-32">
+    <motion.div
+      aria-hidden="true"
+      className="projects-canopy-light"
+      initial={{ opacity: 0, x: '18%', rotate: 12 }}
+      whileInView={{ opacity: 1, x: '0%', rotate: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+    />
 
-      {/* Ocean ambient */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 z-0 opacity-10">
-        <div className="wave-bg" />
-        <div className="wave-bg" style={{ animationDelay: '2s', bottom: '10px' }} />
-      </div>
-
-      {/* Depth glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full"
-        style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.06) 0%, transparent 60%)', filter: 'blur(80px)' }} />
-
-      <ParticleCanvas mode="bubbles" density={15} />
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }} transition={{ duration: 0.8 }}>
-          <h2 className="text-4xl md:text-6xl font-bold mb-6 text-center" style={{ fontFamily: "'Playfair Display', serif" }}>
-            <span style={{ color: '#0ea5e9' }}>04.</span>{' '}
-            <span className="text-[#132a13]">Projects</span>{' '}
-            <span className="text-3xl">🌊</span>
+    <div className="relative mx-auto max-w-7xl">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.28 }}
+        transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+        className="mb-14 grid gap-8 lg:grid-cols-12 lg:items-end"
+      >
+        <div className="lg:col-span-8">
+          <div className="section-kicker">
+            <span>P</span>
+            <span>Selected work</span>
+          </div>
+          <h2 className="section-title mt-6">
+            Products shaped by
+            <span className="block italic text-[#568764]">real problems.</span>
           </h2>
-          <p className="text-gray-600 text-center max-w-2xl mx-auto mb-20 text-lg">
-            Each project is a journey — built with passion, purpose, and a love for clean code.
-          </p>
-        </motion.div>
-
-        <div className="space-y-12">
-          {projectsData.map((project, idx) => (
-            <ProjectCard key={idx} project={project} index={idx} />
-          ))}
         </div>
+        <div className="lg:col-span-4 lg:text-right">
+          <p className="text-sm leading-7 text-[#5d7464]">
+            Selected full-stack projects spanning mobility, personal finance, and
+            fitness—each designed for practical day-to-day use.
+          </p>
+        </div>
+      </motion.div>
+
+      <div className="grid gap-5 lg:grid-cols-3">
+        {projects.map((project, index) => (
+          <ProjectTiltCard
+            key={project.title}
+            index={index}
+            title={project.title}
+          >
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative block aspect-[3/2] w-full shrink-0 overflow-hidden bg-[#d9ebdc] sm:aspect-auto sm:w-[42%] lg:aspect-[3/2] lg:w-full"
+              aria-label={`Open ${project.title} live project`}
+            >
+              <img
+                src={project.image}
+                alt={`${project.title} project cover`}
+                width="1440"
+                height="960"
+                loading="lazy"
+                decoding="async"
+                className="project-cover-image h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/5" />
+              <div className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-white/35 bg-[#194e31]/35 text-white backdrop-blur-md transition group-hover:bg-white group-hover:text-[#1d5f3b]">
+                <ArrowUpRight className="h-4 w-4" />
+              </div>
+            </a>
+
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <span className="text-[9px] font-black uppercase tracking-[0.16em] text-[#657e6b]">
+                  {project.category}
+                </span>
+                <span className="text-[10px] font-black text-[#7e9284]">
+                  Details &amp; code
+                </span>
+              </div>
+
+              <h3
+                className="text-2xl font-semibold tracking-tight text-[#173d2a]"
+                style={{ fontFamily: 'var(--font-serif)' }}
+              >
+                {project.title}
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-[#5d7464]">
+                {project.description}
+              </p>
+
+              <div className="mt-5 flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[#34784c]/10 bg-[#e5f3e6] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-[#487054]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-auto grid grid-cols-2 gap-2 border-t border-[#34784c]/12 pt-5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  className="group/case inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#e6f3e7] px-3 text-[11px] font-extrabold text-[#1f5f3b] transition hover:bg-[#d6ead9]"
+                >
+                  <BookOpenText className="h-4 w-4 transition group-hover/case:-rotate-3" />
+                  Case study
+                </button>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#34784c]/12 px-3 text-[11px] font-extrabold text-[#1f5f3b] transition hover:bg-white"
+                >
+                  Live demo
+                  <ArrowUpRight className="h-4 w-4 transition group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                </a>
+              </div>
+            </div>
+          </ProjectTiltCard>
+        ))}
       </div>
-    </section>
+
+      <div className="mt-10 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#607966]">
+        <Layers3 className="h-4 w-4" strokeWidth={1.7} />
+        Product strategy · Interface design · Full-stack development
+      </div>
+    </div>
+      </section>
+
+      <AnimatePresence>
+        {selectedProject && (
+          <CaseStudyModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
 export default Projects;
-  

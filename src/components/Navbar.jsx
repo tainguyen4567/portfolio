@@ -1,90 +1,129 @@
-import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  BriefcaseBusiness,
+  House,
+  Mail,
+  PanelsTopLeft,
+  Sparkles,
+  UserRound,
+} from 'lucide-react';
 
 const navItems = [
-  { label: 'Home', href: '#hero', icon: '🏠' },
-  { label: 'About', href: '#about', icon: '🌅' },
-  { label: 'Skills', href: '#skills', icon: '🌿' },
-  { label: 'Experience', href: '#experience', icon: '🏔️' },
-  { label: 'Projects', href: '#projects', icon: '🌊' },
-  { label: 'Contact', href: '#contact', icon: '📞' },
+  { label: 'Home', href: '#hero', Icon: House },
+  { label: 'About', href: '#about', Icon: UserRound },
+  { label: 'Skills', href: '#skills', Icon: Sparkles },
+  { label: 'Experience', href: '#experience', Icon: BriefcaseBusiness },
+  { label: 'Projects', href: '#projects', Icon: PanelsTopLeft },
+  { label: 'Contact', href: '#contact', Icon: Mail },
 ];
 
 const Navbar = () => {
   const [activeSection, setActiveSection] = useState('hero');
   const [isScrolled, setIsScrolled] = useState(false);
-  const { scrollY } = useScroll();
-  const navOpacity = useTransform(scrollY, [0, 100], [0.8, 0.98]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) setActiveSection(visible[0].target.id);
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: [0, 0.15, 0.35] },
+    );
 
-      const sections = navItems.map(item => item.href.slice(1));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 200) {
-            setActiveSection(sections[i]);
-            break;
-          }
+    const observedSections = new Set();
+    let mutationObserver;
+    const observeSections = () => {
+      navItems.forEach(({ href }) => {
+        const section = document.querySelector(href);
+        if (section && !observedSections.has(section)) {
+          observedSections.add(section);
+          observer.observe(section);
         }
-      }
+      });
+      if (observedSections.size === navItems.length) mutationObserver?.disconnect();
     };
 
+    observeSections();
+    mutationObserver = new MutationObserver(observeSections);
+    if (observedSections.size < navItems.length) {
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    let frameId;
+    const handleScroll = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(() => {
+        setIsScrolled(window.scrollY > 24);
+        frameId = undefined;
+      });
+    };
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
   return (
     <motion.nav
-      initial={{ y: -100, opacity: 0 }}
+      initial={{ y: -32, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 1, ease: 'easeOut', delay: 0.5 }}
-      className="fixed top-0 w-full z-50 flex justify-center py-4 px-4"
+      transition={{ duration: 0.65, ease: 'easeOut', delay: 0.15 }}
+      aria-label="Primary navigation"
+      className="fixed inset-x-0 bottom-3 md:bottom-auto md:top-4 z-50 px-3 sm:px-5 pointer-events-none"
     >
-      <motion.div
-        style={{ opacity: navOpacity }}
-        className={`
-          relative px-2 py-2 flex items-center gap-1 sm:gap-2 rounded-full
-          transition-all duration-500
-          ${isScrolled
-            ? 'bg-white/80 border border-[rgba(79,119,45,0.15)] shadow-[0_4px_30px_rgba(79,119,45,0.08)]'
-            : 'bg-white/40 border border-black/5'
-          }
-        `}
-        style={{ backdropFilter: 'blur(20px)' }}
+      <div
+        className={`mx-auto flex w-fit max-w-full items-center rounded-[1.35rem] md:rounded-full p-1.5 pointer-events-auto transition-[background-color,border-color,box-shadow] duration-300 ${
+          isScrolled
+            ? 'bg-[#fbfff9]/95 border border-[#34784c]/15 shadow-[0_12px_38px_rgba(45,111,64,0.13)]'
+            : 'bg-[#fbfff9]/82 border border-[#34784c]/10 shadow-[0_8px_28px_rgba(45,111,64,0.08)]'
+        }`}
+        style={{ backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)' }}
       >
-        {navItems.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className={`
-              relative px-3.5 py-2 sm:px-5 rounded-full text-xs sm:text-sm font-semibold
-              transition-all duration-300
-              ${activeSection === item.href.slice(1)
-                ? 'text-[#4f772d]'
-                : 'text-gray-600 hover:text-[#31572c]'
-              }
-            `}
-          >
-            {activeSection === item.href.slice(1) && (
-              <motion.div
-                layoutId="nav-active"
-                className="absolute inset-0 rounded-full"
-                style={{
-                  background: 'rgba(79, 119, 45, 0.08)',
-                  border: '1px solid rgba(79, 119, 45, 0.15)',
-                }}
-                transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }}
-              />
-            )}
-            <span className="relative z-10 hidden sm:inline">{item.label}</span>
-            <span className="relative z-10 sm:hidden">{item.icon}</span>
-          </a>
-        ))}
-      </motion.div>
+        <a
+          href="#hero"
+          className="mr-1 hidden items-center gap-2 pl-3 pr-4 font-black tracking-tight text-[#173d2a] lg:flex"
+          aria-label="Nguyễn Tấn Tài — Home"
+        >
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#1f6540] text-sm text-white shadow-[0_6px_16px_rgba(31,101,64,0.2)]">T</span>
+          <span>Tấn Tài</span>
+        </a>
+
+        <div className="flex items-center">
+          {navItems.map(({ label, href, Icon }) => {
+            const isActive = activeSection === href.slice(1);
+            return (
+              <a
+                key={href}
+                href={href}
+                aria-label={label}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative flex min-h-11 min-w-11 sm:min-w-12 items-center justify-center gap-2 rounded-2xl md:rounded-full px-2.5 sm:px-3.5 text-xs font-bold transition-colors ${
+                  isActive ? 'text-white' : 'text-[#647d6b] hover:text-[#1f6540]'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-2xl bg-[#1f6540] shadow-[0_6px_18px_rgba(31,101,64,0.2)] md:rounded-full"
+                    transition={{ type: 'spring', bounce: 0.18, duration: 0.45 }}
+                  />
+                )}
+                <Icon className="relative z-10 h-[18px] w-[18px] shrink-0" strokeWidth={2.2} />
+                <span className="relative z-10 hidden md:inline">{label}</span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
     </motion.nav>
   );
 };

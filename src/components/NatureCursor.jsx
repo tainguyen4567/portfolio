@@ -1,156 +1,147 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
+
+const interactiveSelector = 'a, button, input, select, textarea, [role="button"]';
 
 const NatureCursor = () => {
   const cursorDotRef = useRef(null);
   const cursorOutlineRef = useRef(null);
-  const trailsRef = useRef([]);
 
   useEffect(() => {
     const cursorDot = cursorDotRef.current;
     const cursorOutline = cursorOutlineRef.current;
-    if (!cursorDot || !cursorOutline) return;
+    const canUseCustomCursor = window.matchMedia(
+      '(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    ).matches;
+
+    if (!cursorDot || !cursorOutline || !canUseCustomCursor) return undefined;
+
+    cursorDot.hidden = false;
+    cursorOutline.hidden = false;
 
     let mouseX = -100;
     let mouseY = -100;
     let outlineX = -100;
     let outlineY = -100;
+    let animationFrame;
+    let lastTrailTime = 0;
+    let trailDirection = 1;
+    const trailNodes = new Set();
 
-    const onMouseMove = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      
-      cursorDot.style.left = `${mouseX}px`;
-      cursorDot.style.top = `${mouseY}px`;
+    const createLeafTrail = (event) => {
+      const now = window.performance.now();
+      if (now - lastTrailTime < 78 || trailNodes.size >= 10) return;
+      lastTrailTime = now;
+      trailDirection *= -1;
 
-      // Spawn a trail leaf particle periodically
-      if (Math.random() > 0.6) {
-        spawnTrailParticle(mouseX, mouseY);
+      const leaf = document.createElement('span');
+      leaf.className = 'cursor-leaf-trail';
+      leaf.style.left = `${event.clientX}px`;
+      leaf.style.top = `${event.clientY}px`;
+      document.body.appendChild(leaf);
+      trailNodes.add(leaf);
+
+      const drift = trailDirection * (12 + Math.random() * 10);
+      const rotation = trailDirection * (55 + Math.random() * 35);
+      const animation = leaf.animate(
+        [
+          {
+            opacity: 0.42,
+            transform: `translate3d(-50%, -50%, 0) rotate(${rotation * 0.15}deg) scale(0.82)`,
+          },
+          {
+            opacity: 0,
+            transform: `translate3d(calc(-50% + ${drift}px), calc(-50% + 24px), 0) rotate(${rotation}deg) scale(0.25)`,
+          },
+        ],
+        {
+          duration: 720,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards',
+        },
+      );
+
+      animation.onfinish = () => {
+        trailNodes.delete(leaf);
+        leaf.remove();
+      };
+    };
+
+    const onPointerMove = (event) => {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      createLeafTrail(event);
+    };
+
+    const setInteractiveState = (isInteractive) => {
+      cursorOutline.style.width = isInteractive ? '52px' : '36px';
+      cursorOutline.style.height = isInteractive ? '52px' : '36px';
+      cursorOutline.style.borderColor = '#2d7047';
+      cursorOutline.style.backgroundColor = isInteractive
+        ? 'rgba(63, 133, 83, 0.1)'
+        : 'transparent';
+      cursorDot.style.backgroundColor = '#3e8754';
+    };
+
+    const onPointerOver = (event) => {
+      if (event.target.closest?.(interactiveSelector)) setInteractiveState(true);
+    };
+
+    const onPointerOut = (event) => {
+      if (
+        event.target.closest?.(interactiveSelector)
+        && !event.relatedTarget?.closest?.(interactiveSelector)
+      ) {
+        setInteractiveState(false);
       }
     };
 
-    const spawnTrailParticle = (x, y) => {
-      const leaf = document.createElement('div');
-      leaf.className = 'fixed pointer-events-none z-50 transition-all duration-1000 ease-out';
-      
-      const size = Math.random() * 8 + 4;
-      const rotation = Math.random() * 360;
-      const colors = ['#4f772d', '#90a955', '#e67e22', '#0ea5e9'];
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      
-      leaf.style.width = `${size}px`;
-      leaf.style.height = `${size * 0.6}px`;
-      leaf.style.background = color;
-      leaf.style.borderRadius = '50% 0';
-      leaf.style.left = `${x}px`;
-      leaf.style.top = `${y}px`;
-      leaf.style.transform = `translate(-50%, -50%) rotate(${rotation}deg)`;
-      leaf.style.opacity = '0.75';
-      leaf.style.filter = 'blur(0.5px)';
-      
-      document.body.appendChild(leaf);
-
-      const targetX = x + (Math.random() - 0.5) * 60;
-      const targetY = y + Math.random() * 60 + 20; // Drifts down
-      const targetRotation = rotation + (Math.random() - 0.5) * 180;
-
-      setTimeout(() => {
-        leaf.style.left = `${targetX}px`;
-        leaf.style.top = `${targetY}px`;
-        leaf.style.transform = `translate(-50%, -50%) rotate(${targetRotation}deg) scale(0.1)`;
-        leaf.style.opacity = '0';
-      }, 50);
-
-      setTimeout(() => {
-        leaf.remove();
-      }, 1050);
-    };
-
-    const onMouseDown = () => {
-      cursorOutline.style.transform = 'translate(-50%, -50%) scale(0.7)';
-      cursorOutline.style.backgroundColor = 'rgba(79, 119, 45, 0.15)';
-    };
-
-    const onMouseUp = () => {
-      cursorOutline.style.transform = 'translate(-50%, -50%) scale(1.2)';
-      cursorOutline.style.backgroundColor = 'transparent';
-    };
-
-    // Handle hovering elements
-    const onMouseOverLink = () => {
-      cursorOutline.style.width = '55px';
-      cursorOutline.style.height = '55px';
-      cursorOutline.style.borderColor = '#e67e22';
-      cursorOutline.style.backgroundColor = 'rgba(230, 126, 34, 0.05)';
-      cursorDot.style.backgroundColor = '#e67e22';
-    };
-
-    const onMouseLeaveLink = () => {
-      cursorOutline.style.width = '35px';
-      cursorOutline.style.height = '35px';
-      cursorOutline.style.borderColor = '#4f772d';
-      cursorOutline.style.backgroundColor = 'transparent';
-      cursorDot.style.backgroundColor = '#4f772d';
-    };
-
-    const setupHoverListeners = () => {
-      const interactives = document.querySelectorAll('a, button, [role="button"], input, select, textarea, .group');
-      interactives.forEach(el => {
-        el.addEventListener('mouseenter', onMouseOverLink);
-        el.addEventListener('mouseleave', onMouseLeaveLink);
-      });
-    };
-
-    document.addEventListener('mousemove', onMouseMove);
-    document.addEventListener('mousedown', onMouseDown);
-    document.addEventListener('mouseup', onMouseUp);
-
-    // Initial setup
-    setupHoverListeners();
-
-    // Check periodically for dynamically added elements
-    const interval = setInterval(setupHoverListeners, 2000);
-
-    // Smooth outline follow
     const updateOutline = () => {
-      const ease = 0.15;
-      outlineX += (mouseX - outlineX) * ease;
-      outlineY += (mouseY - outlineY) * ease;
-
-      cursorOutline.style.left = `${outlineX}px`;
-      cursorOutline.style.top = `${outlineY}px`;
-
-      requestAnimationFrame(updateOutline);
+      outlineX += (mouseX - outlineX) * 0.16;
+      outlineY += (mouseY - outlineY) * 0.16;
+      cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
+      animationFrame = window.requestAnimationFrame(updateOutline);
     };
-    updateOutline();
+
+    document.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('pointerover', onPointerOver, { passive: true });
+    document.addEventListener('pointerout', onPointerOut, { passive: true });
+    animationFrame = window.requestAnimationFrame(updateOutline);
 
     return () => {
-      document.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mousedown', onMouseDown);
-      document.removeEventListener('mouseup', onMouseUp);
-      clearInterval(interval);
+      document.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerover', onPointerOver);
+      document.removeEventListener('pointerout', onPointerOut);
+      window.cancelAnimationFrame(animationFrame);
+      trailNodes.forEach((leaf) => leaf.remove());
+      trailNodes.clear();
     };
   }, []);
 
   return (
     <>
-      {/* Small dot */}
       <div
         ref={cursorDotRef}
-        className="fixed w-2 h-2 rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 hidden md:block"
+        hidden
+        aria-hidden="true"
+        className="fixed top-0 left-0 w-2 h-2 rounded-full pointer-events-none z-[9999]"
         style={{
-          background: '#4f772d',
-          transition: 'width 0.2s, height 0.2s, background-color 0.2s',
-          boxShadow: '0 0 8px rgba(79, 119, 45, 0.4)',
+          background: '#3e8754',
+          borderRadius: '100% 0 100% 0',
+          boxShadow: '0 0 10px rgba(62, 135, 84, 0.28)',
+          willChange: 'transform',
         }}
       />
-      {/* Large circle */}
       <div
         ref={cursorOutlineRef}
-        className="fixed w-9 h-9 border-2 rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 hidden md:block"
+        hidden
+        aria-hidden="true"
+        className="fixed top-0 left-0 w-9 h-9 border-2 rounded-full pointer-events-none z-[9998]"
         style={{
-          borderColor: '#4f772d',
-          transition: 'width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s, transform 0.15s',
-          boxShadow: '0 0 12px rgba(79, 119, 45, 0.15)',
+          borderColor: '#2d7047',
+          transition: 'width 180ms, height 180ms, border-color 180ms, background-color 180ms',
+          boxShadow: '0 0 14px rgba(45, 112, 71, 0.12)',
+          willChange: 'transform',
         }}
       />
     </>
