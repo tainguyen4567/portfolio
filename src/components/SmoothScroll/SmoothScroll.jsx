@@ -1,13 +1,14 @@
 import { ReactLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
 import { useReducedMotion } from 'framer-motion';
+import './SmoothScroll.scss';
 
 const smoothScrollOptions = {
   autoRaf: true,
   lerp: 0.085,
   smoothWheel: true,
   syncTouch: false,
-  wheelMultiplier: 0.82,
+  wheelMultiplier: 0.85,
   allowNestedScroll: true,
   stopInertiaOnNavigate: true,
   anchors: {
@@ -19,7 +20,7 @@ const smoothScrollOptions = {
 const SmoothScroll = ({ children }) => {
   const reduceMotion = useReducedMotion();
 
-  if (reduceMotion) return children;
+  if (reduceMotion) return <>{children}</>;
 
   return (
     <ReactLenis root options={smoothScrollOptions}>

@@ -1,0 +1,59 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'animations' as *;
+
+// Global resets & base theme
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: $color-bg-base;
+  color: $color-text-primary;
+  font-family: $font-family-body;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: $color-bg-base;
+  color: $color-text-primary;
+  overflow-x: hidden;
+  @include custom-scrollbar(6px);
+  
+  ::selection {
+    background-color: $color-primary;
+    color: #ffffff;
+  }
+}
+
+// Utility glassmorphism classes for SCSS/React
+.glass-panel {
+  @include glass-panel(0.55, 16px);
+}
+
+.glow-primary {
+  @include glow-primary(0.3, 24px);
+}
+
+.hover-glow-primary {
+  @include hover-glow-primary(0.4, 28px);
+}
+
+.text-gradient-crimson {
+  @include text-gradient-crimson;
+}
+
+.divider-hairline {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+// Hide scrollbars utility
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

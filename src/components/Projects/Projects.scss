@@ -1,0 +1,511 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.projects-section {
+  padding: 6rem 1rem;
+  position: relative;
+  z-index: 10;
+
+  @include respond-to('md') {
+    padding: 7rem 2rem;
+  }
+
+  .projects-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 3.5rem;
+    border-left: 4px solid $color-primary;
+    padding-left: 1.5rem;
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: $color-primary;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-family: $font-family-display;
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: $color-text-primary;
+      margin: 0 0 0.85rem 0;
+
+      @include respond-to('md') {
+        font-size: 2.75rem;
+      }
+    }
+
+    .section-intro {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: $color-text-muted;
+      max-width: 650px;
+      margin: 0;
+    }
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.25rem;
+    }
+
+    @include respond-to('xl') {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 440px;
+      overflow: hidden;
+      position: relative;
+      transition: all $duration-normal $ease-smooth;
+
+      &.is-flagship-card {
+        border-color: rgba(255, 42, 85, 0.35);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 42, 85, 0.15);
+
+        &:hover {
+          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 42, 85, 0.35);
+          border-color: $color-primary;
+        }
+      }
+
+      .project-thumbnail-wrapper {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        height: auto;
+        border-radius: 0.85rem;
+        overflow: hidden;
+        margin-bottom: 1.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+
+        .project-thumbnail-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
+          transition: transform $duration-normal $ease-smooth;
+        }
+
+        .thumbnail-gradient-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            to bottom,
+            transparent 40%,
+            rgba(20, 20, 30, 0.75) 100%
+          );
+          pointer-events: none;
+        }
+
+        .flagship-floating-badge {
+          position: absolute;
+          top: 0.75rem;
+          left: 0.75rem;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0.3rem 0.75rem;
+          border-radius: 9999px;
+          background: rgba(8, 8, 12, 0.85);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(255, 42, 85, 0.5);
+          color: #ffffff;
+          font-size: 0.72rem;
+          font-weight: 700;
+          box-shadow: 0 4px 15px rgba(255, 42, 85, 0.3);
+        }
+      }
+
+      &:hover {
+        .project-thumbnail-img {
+          transform: scale(1.06);
+        }
+      }
+
+      .card-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.85rem;
+
+        .project-category {
+          font-size: 0.72rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: $color-primary;
+        }
+
+        .action-icon-link {
+          color: $color-text-secondary;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 2rem;
+          height: 2rem;
+          border-radius: 0.5rem;
+          background: rgba(255, 255, 255, 0.05);
+          transition: all $duration-fast $ease-smooth;
+
+          &:hover {
+            background: $color-primary;
+            color: #ffffff;
+            transform: scale(1.08);
+          }
+        }
+      }
+
+      .project-title {
+        font-family: $font-family-display;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: $color-text-primary;
+        margin: 0 0 0.65rem 0;
+      }
+
+      .project-desc {
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: $color-text-muted;
+        margin: 0 0 1.25rem 0;
+        flex-grow: 1;
+      }
+
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-bottom: 1.25rem;
+
+        .tag-item {
+          padding: 0.25rem 0.6rem;
+          border-radius: 9999px;
+          background: rgba(255, 42, 85, 0.08);
+          border: 1px solid rgba(255, 42, 85, 0.2);
+          font-size: 0.72rem;
+          font-weight: 600;
+          color: $color-primary-light;
+        }
+      }
+
+      .card-bottom-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 1.15rem;
+
+        .btn-case-study {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: transparent;
+          border: none;
+          color: $color-text-primary;
+          font-size: 0.85rem;
+          font-weight: 600;
+          cursor: pointer;
+          padding: 0;
+          transition: color $duration-fast $ease-smooth;
+
+          &:hover {
+            color: $color-primary;
+          }
+        }
+
+        .source-links {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+
+          .src-link {
+            color: $color-text-dim;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color $duration-fast $ease-smooth, transform $duration-fast $ease-smooth;
+
+            &:hover {
+              color: $color-primary;
+              transform: scale(1.15);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Case Study Backdrop & Modal
+.case-study-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(8, 8, 12, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+
+  .case-study-modal {
+    width: 100%;
+    max-width: 820px;
+    max-height: 88vh;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid $color-border-crimson;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 42, 85, 0.25);
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+      .modal-category-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.35rem;
+        flex-wrap: wrap;
+
+        .modal-category {
+          font-size: 0.75rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          color: $color-primary;
+          display: block;
+        }
+
+        .modal-flagship-pill {
+          padding: 0.2rem 0.6rem;
+          border-radius: 9999px;
+          background: rgba(255, 42, 85, 0.15);
+          border: 1px solid rgba(255, 42, 85, 0.4);
+          color: $color-primary-light;
+          font-size: 0.7rem;
+          font-weight: 700;
+        }
+      }
+
+      .modal-title {
+        font-family: $font-family-display;
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: $color-text-primary;
+        margin: 0;
+      }
+
+      .modal-close-btn {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        width: 2.25rem;
+        height: 2.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $color-text-secondary;
+        cursor: pointer;
+        transition: all $duration-fast $ease-smooth;
+
+        &:hover {
+          background: $color-primary;
+          color: #ffffff;
+          border-color: $color-primary;
+        }
+      }
+    }
+
+    .modal-body {
+      padding: 1.75rem 2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+
+      .modal-banner-wrapper {
+        position: relative;
+        width: 100%;
+        height: 260px;
+        flex-shrink: 0;
+        border-radius: 1rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background-color: $color-bg-surface;
+
+        @include respond-to('md') {
+          height: 360px;
+        }
+
+        .modal-banner-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
+          display: block;
+        }
+
+        .modal-banner-gradient {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to top, rgba(14, 14, 22, 0.3) 0%, transparent 35%);
+          pointer-events: none;
+        }
+      }
+
+      .modal-links-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.65rem 1.25rem;
+          border-radius: 0.5rem;
+          font-size: 0.85rem;
+          font-weight: 600;
+          text-decoration: none;
+          transition: all $duration-fast $ease-smooth;
+
+          &.btn-primary {
+            background: $color-primary;
+            color: #ffffff;
+
+            &:hover {
+              background: $color-primary-hover;
+            }
+          }
+
+          &.btn-outline {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: $color-text-primary;
+
+            &:hover {
+              border-color: $color-primary;
+              color: $color-primary;
+            }
+          }
+        }
+      }
+
+      .modal-section {
+        .section-label {
+          display: flex;
+          align-items: center;
+          gap: 0.65rem;
+          margin-bottom: 0.65rem;
+
+          .icon-crimson {
+            color: $color-primary;
+          }
+
+          h4 {
+            font-family: $font-family-display;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: $color-text-primary;
+            margin: 0;
+          }
+        }
+
+        .section-text {
+          font-size: 0.92rem;
+          line-height: 1.65;
+          color: $color-text-muted;
+          margin: 0;
+        }
+
+        .contributions-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+
+          .contribution-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: $color-text-muted;
+
+            .check-icon {
+              color: $color-primary;
+              margin-top: 0.15rem;
+              flex-shrink: 0;
+            }
+          }
+        }
+      }
+
+      .modal-grid-two {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+
+        @include respond-to('md') {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .sub-box {
+          border-radius: 1rem;
+          padding: 1.25rem;
+
+          .section-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+
+            .icon-crimson {
+              color: $color-primary;
+            }
+
+            h4 {
+              font-size: 0.95rem;
+              font-weight: 700;
+              color: $color-text-primary;
+              margin: 0;
+            }
+          }
+
+          .section-text {
+            font-size: 0.85rem;
+            line-height: 1.55;
+            color: $color-text-dim;
+            margin: 0;
+          }
+        }
+      }
+    }
+  }
+}

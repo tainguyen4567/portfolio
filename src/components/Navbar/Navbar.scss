@@ -1,0 +1,183 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.portfolio-navbar-fixed {
+  position: fixed;
+  top: 1rem;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0 1rem;
+
+  @include respond-to('md') {
+    padding: 0 2rem;
+  }
+
+  .navbar-container {
+    @include glass-panel(0.65, 20px);
+    width: 100%;
+    max-width: 1200px;
+    border-radius: 9999px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.75rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 42, 85, 0.08);
+    transition: all $duration-normal $ease-smooth;
+
+    &.scrolled {
+      @include glass-panel(0.85, 24px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 42, 85, 0.15);
+      border-color: rgba(255, 42, 85, 0.25);
+    }
+
+    .brand-logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .brand-logo-img {
+        height: 2.25rem;
+        width: auto;
+        max-width: 100px;
+        object-fit: contain;
+        filter: drop-shadow(0 0 8px rgba(255, 42, 85, 0.45));
+        transition: transform $duration-fast $ease-smooth, filter $duration-fast $ease-smooth;
+
+        &:hover {
+          transform: scale(1.08);
+          filter: drop-shadow(0 0 14px rgba(255, 42, 85, 0.8));
+        }
+      }
+    }
+
+    .nav-links-desktop {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+
+      @include respond-to('md') {
+        display: flex;
+      }
+
+      .nav-link-item {
+        position: relative;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: $color-text-secondary;
+        text-decoration: none;
+        transition: color $duration-fast $ease-smooth;
+        border-radius: 9999px;
+
+        &:hover {
+          color: $color-text-primary;
+        }
+
+        &.active {
+          color: #ffffff;
+        }
+
+        .active-pill {
+          position: absolute;
+          inset: 0;
+          border-radius: 9999px;
+          background: linear-gradient(135deg, $color-primary 0%, $color-primary-hover 100%);
+          box-shadow: 0 0 15px rgba(255, 42, 85, 0.5);
+          z-index: -1;
+        }
+
+        .nav-link-text {
+          position: relative;
+          z-index: 1;
+        }
+      }
+    }
+
+    .status-badge-wrapper {
+      display: none;
+
+      @include respond-to('lg') {
+        display: flex;
+        align-items: center;
+      }
+
+      .status-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        color: $color-primary;
+        background: rgba(255, 42, 85, 0.1);
+        border: 1px solid rgba(255, 42, 85, 0.3);
+        border-radius: 9999px;
+
+        .pulse-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background-color: $color-primary;
+          animation: pulseGlow 1.8s infinite;
+        }
+      }
+    }
+
+    .mobile-menu-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: $color-text-primary;
+      cursor: pointer;
+      padding: 0.25rem;
+
+      @include respond-to('md') {
+        display: none;
+      }
+    }
+  }
+
+  .mobile-drawer {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 1rem;
+    right: 1rem;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    border: 1px solid $color-border-crimson;
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      .mobile-drawer-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.65rem 1rem;
+        border-radius: 0.5rem;
+        color: $color-text-secondary;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all $duration-fast $ease-smooth;
+
+        &:hover {
+          background: rgba(255, 42, 85, 0.15);
+          color: $color-primary;
+        }
+      }
+    }
+  }
+}

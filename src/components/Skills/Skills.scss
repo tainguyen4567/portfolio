@@ -1,0 +1,165 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.skills-section {
+  padding: 6rem 1rem;
+  position: relative;
+  z-index: 10;
+
+  @include respond-to('md') {
+    padding: 7rem 2rem;
+  }
+
+  .skills-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+    border-left: 4px solid $color-primary;
+    padding-left: 1.5rem;
+
+    @include respond-to('lg') {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .header-left {
+      .section-subtitle {
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: $color-primary;
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+
+      .section-title {
+        font-family: $font-family-display;
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: $color-text-primary;
+        margin: 0;
+
+        @include respond-to('md') {
+          font-size: 2.75rem;
+        }
+      }
+    }
+
+    .header-right {
+      max-width: 460px;
+
+      .header-desc {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: $color-text-muted;
+        margin: 0;
+      }
+    }
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @include respond-to('sm') {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include respond-to('lg') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .skill-group-card {
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.25rem;
+
+        .icon-wrapper {
+          width: 2.75rem;
+          height: 2.75rem;
+          border-radius: 0.75rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &.accent-crimson {
+            background: rgba(255, 42, 85, 0.12);
+            border: 1px solid rgba(255, 42, 85, 0.3);
+            color: $color-primary;
+          }
+
+          &.accent-tertiary {
+            background: rgba(101, 220, 171, 0.12);
+            border: 1px solid rgba(101, 220, 171, 0.3);
+            color: $color-tertiary;
+          }
+
+          &.accent-secondary {
+            background: rgba(255, 180, 163, 0.12);
+            border: 1px solid rgba(255, 180, 163, 0.3);
+            color: $color-secondary;
+          }
+        }
+
+        .capability-tag {
+          font-size: 0.7rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.12em;
+          color: $color-text-dim;
+        }
+      }
+
+      .category-title {
+        font-family: $font-family-display;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $color-text-primary;
+        margin: 0 0 1.25rem 0;
+      }
+
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: auto;
+
+        .skill-tag {
+          padding: 0.35rem 0.75rem;
+          border-radius: 9999px;
+          background: rgba(255, 255, 255, 0.04);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: $color-text-secondary;
+          transition: all $duration-fast $ease-smooth;
+
+          &:hover {
+            background: rgba(255, 42, 85, 0.15);
+            border-color: rgba(255, 42, 85, 0.35);
+            color: #ffffff;
+            transform: translateY(-1px);
+          }
+        }
+      }
+    }
+  }
+}

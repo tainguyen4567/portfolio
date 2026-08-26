@@ -1,0 +1,49 @@
+// ==========================================
+// Portfolio Core SCSS Variables
+// Theme: Obsidian & Crimson (Dark Cyberpunk)
+// ==========================================
+
+// Color Palette
+$color-bg-base: #08080C;
+$color-bg-surface: #14141E;
+$color-bg-surface-elevated: #1f0f10;
+$color-bg-surface-high: #2d1b1b;
+$color-bg-surface-highest: #392526;
+
+// Accents & Brand Colors
+$color-primary: #FF2A55;
+$color-primary-hover: #ff5168;
+$color-primary-light: #ffb3b6;
+$color-primary-dim: rgba(255, 42, 85, 0.15);
+
+$color-secondary: #ffb4a3;
+$color-tertiary: #65dcab;
+$color-tertiary-dim: rgba(101, 220, 171, 0.15);
+
+// Typography Colors
+$color-text-primary: #fcdbdb;
+$color-text-secondary: #e6bcbd;
+$color-text-muted: rgba(246, 219, 219, 0.6);
+$color-text-dim: rgba(246, 219, 219, 0.35);
+
+// Borders & Outlines
+$color-border-glass: rgba(255, 255, 255, 0.12);
+$color-border-subtle: rgba(255, 255, 255, 0.06);
+$color-border-crimson: rgba(255, 42, 85, 0.35);
+
+// Fonts
+$font-family-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+$font-family-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+// Transitions & Easings
+$ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+$duration-fast: 200ms;
+$duration-normal: 350ms;
+$duration-slow: 600ms;
+
+// Breakpoints
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;

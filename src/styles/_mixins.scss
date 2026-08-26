@@ -1,0 +1,69 @@
+@use 'variables' as *;
+
+// ==========================================
+// SCSS Mixins
+// ==========================================
+
+// Glassmorphism effect
+@mixin glass-panel($bg-opacity: 0.6, $blur: 20px) {
+  background-color: rgba(20, 20, 30, $bg-opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+// Crimson Glow Shadows
+@mixin glow-primary($opacity: 0.25, $spread: 20px) {
+  box-shadow: 0 0 $spread rgba(255, 42, 85, $opacity);
+}
+
+@mixin hover-glow-primary($opacity: 0.45, $spread: 30px) {
+  transition: all $duration-normal $ease-smooth;
+  &:hover {
+    box-shadow: 0 0 $spread rgba(255, 42, 85, $opacity);
+    border-color: $color-primary;
+  }
+}
+
+// Gradient text
+@mixin text-gradient-crimson {
+  background: linear-gradient(135deg, $color-text-primary 0%, $color-primary-hover 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+// Custom Scrollbar
+@mixin custom-scrollbar($width: 5px) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+  &::-webkit-scrollbar-track {
+    background: $color-bg-surface;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $color-primary;
+    border-radius: 4px;
+    &:hover {
+      background: $color-primary-hover;
+    }
+  }
+}
+
+// Responsive helpers
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: $breakpoint-sm) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: $breakpoint-md) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: $breakpoint-lg) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: $breakpoint-xl) { @content; }
+  } @else if $breakpoint == '2xl' {
+    @media (min-width: $breakpoint-2xl) { @content; }
+  }
+}

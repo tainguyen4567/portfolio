@@ -1,7 +1,9 @@
+import './BrandIcons.scss';
+
 export const GitHubIcon = ({ className = '' }) => (
   <svg
     viewBox="0 0 24 24"
-    className={className}
+    className={`brand-icon ${className}`}
     fill="currentColor"
     aria-hidden="true"
   >
@@ -12,7 +14,7 @@ export const GitHubIcon = ({ className = '' }) => (
 export const GitLabIcon = ({ className = '' }) => (
   <svg
     viewBox="0 0 24 24"
-    className={className}
+    className={`brand-icon ${className}`}
     fill="currentColor"
     aria-hidden="true"
   >

@@ -1,0 +1,7 @@
+@use '../../styles/variables' as *;
+
+.brand-icon {
+  display: inline-block;
+  vertical-align: middle;
+  transition: transform $duration-fast $ease-smooth, color $duration-fast $ease-smooth;
+}

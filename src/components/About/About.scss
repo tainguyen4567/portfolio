@@ -1,0 +1,252 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.about-section {
+  padding: 6rem 1rem;
+  position: relative;
+  z-index: 10;
+
+  @include respond-to('md') {
+    padding: 7rem 2rem;
+  }
+
+  .about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 3.5rem;
+    border-left: 4px solid $color-primary;
+    padding-left: 1.5rem;
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: $color-primary;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-family: $font-family-display;
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: $color-text-primary;
+      margin: 0;
+
+      @include respond-to('md') {
+        font-size: 2.75rem;
+      }
+    }
+  }
+
+  .education-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+
+    @include respond-to('lg') {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .education-card {
+      position: relative;
+      border-radius: 1.25rem;
+      padding: 2rem;
+      overflow: hidden;
+
+      .glow-circle {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 10rem;
+        height: 10rem;
+        background: radial-gradient(circle, rgba(255, 42, 85, 0.18) 0%, transparent 70%);
+        pointer-events: none;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.25rem;
+
+        .degree-info {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+
+          .icon-grad {
+            color: $color-primary;
+          }
+
+          .degree-title {
+            font-family: $font-family-display;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: $color-text-primary;
+            margin: 0;
+          }
+
+          .university-name {
+            font-size: 0.95rem;
+            color: $color-text-secondary;
+            margin: 0.2rem 0 0 0;
+          }
+        }
+
+        .period-badge {
+          padding: 0.3rem 0.75rem;
+          background: rgba(255, 42, 85, 0.12);
+          border: 1px solid rgba(255, 42, 85, 0.25);
+          border-radius: 9999px;
+          font-size: 0.75rem;
+          font-weight: 600;
+          color: $color-primary-light;
+          white-space: nowrap;
+        }
+      }
+
+      .card-desc {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: $color-text-muted;
+        margin: 0 0 1.5rem 0;
+      }
+
+      .quote-box {
+        border-left: 2px solid $color-primary;
+        padding-left: 1rem;
+
+        .quote-text {
+          font-size: 0.95rem;
+          font-style: italic;
+          color: $color-text-secondary;
+          margin: 0;
+        }
+      }
+    }
+
+    .strengths-wrapper {
+      .strengths-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+
+        @include respond-to('sm') {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .strength-card {
+          border-radius: 1rem;
+          padding: 1.25rem;
+          transition: transform $duration-fast $ease-smooth;
+
+          &:hover {
+            transform: translateY(-3px);
+          }
+
+          .icon-wrapper {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.5rem;
+            background: rgba(255, 42, 85, 0.12);
+            border: 1px solid rgba(255, 42, 85, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: $color-primary;
+            margin-bottom: 0.85rem;
+          }
+
+          .strength-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: $color-text-primary;
+            margin: 0 0 0.35rem 0;
+          }
+
+          .strength-desc {
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: $color-text-dim;
+            margin: 0;
+          }
+        }
+      }
+    }
+  }
+
+  .certifications-block {
+    .certs-heading {
+      font-family: $font-family-display;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: $color-text-secondary;
+      margin-bottom: 1.25rem;
+    }
+
+    .certs-scroller {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      scroll-snap-type: x mandatory;
+
+      .cert-card {
+        min-width: 260px;
+        flex-shrink: 0;
+        border-radius: 1rem;
+        padding: 1.25rem;
+        text-decoration: none;
+        scroll-snap-align: start;
+
+        .cert-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 0.75rem;
+
+          .cert-icon {
+            color: $color-primary;
+          }
+
+          .link-icon {
+            color: $color-text-dim;
+            transition: color $duration-fast $ease-smooth;
+          }
+        }
+
+        &:hover .link-icon {
+          color: $color-primary;
+        }
+
+        .cert-title {
+          font-size: 0.95rem;
+          font-weight: 700;
+          color: $color-text-primary;
+          margin: 0 0 0.5rem 0;
+          line-height: 1.35;
+        }
+
+        .cert-meta {
+          display: flex;
+          justify-content: space-between;
+          font-size: 0.75rem;
+          color: $color-text-muted;
+
+          .year {
+            color: $color-primary-light;
+          }
+        }
+      }
+    }
+  }
+}
