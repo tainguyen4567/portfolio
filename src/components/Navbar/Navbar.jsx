@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   BriefcaseBusiness,
-  House,
   Mail,
   PanelsTopLeft,
   Sparkles,
@@ -72,7 +71,7 @@ const Navbar = () => {
 
         {/* Desktop Links */}
         <div className="nav-links-desktop">
-          {navItems.map(({ label, href, Icon }) => {
+          {navItems.map(({ label, href }) => {
             const isActive = activeSection === href.slice(1);
             return (
               <a

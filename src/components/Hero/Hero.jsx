@@ -8,13 +8,8 @@ import {
   useTransform,
 } from 'framer-motion';
 import {
-  ArrowUpRight,
-  BriefcaseBusiness,
-  Code2,
   Download,
-  FileText,
   GraduationCap,
-  Layers3,
   Mail,
   PanelsTopLeft,
   ExternalLink,

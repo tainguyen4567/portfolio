@@ -6,7 +6,6 @@ import {
   Server,
   Smartphone,
   Wrench,
-  Cpu,
 } from 'lucide-react';
 import './Skills.scss';
 

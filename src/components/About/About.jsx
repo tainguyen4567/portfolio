@@ -3,12 +3,10 @@ import {
   BrainCircuit,
   Code2,
   GraduationCap,
-  ShieldCheck,
   Smartphone,
   Workflow,
   ExternalLink,
   Award,
-  BookOpenCheck,
 } from 'lucide-react';
 import './About.scss';
 
@@ -123,7 +121,7 @@ const About = () => {
             transition={{ duration: 0.7 }}
           >
             <div className="strengths-grid">
-              {strengths.map(({ Icon, title, description }, index) => (
+              {strengths.map(({ Icon, title, description }) => (
                 <div key={title} className="strength-card glass-panel hover-glow-primary">
                   <div className="icon-wrapper">
                     <Icon size={20} />

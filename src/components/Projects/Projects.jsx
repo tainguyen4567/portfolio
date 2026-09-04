@@ -26,9 +26,9 @@ const projects = [
     flagship: true,
     category: 'Capstone Graduation Project · Motorbike & Vehicle Rental Ecosystem',
     description:
-      'A comprehensive flagship graduation capstone project featuring a multi-role vehicle rental ecosystem with real-time bookings, digital contract lifecycles, damage/violation reporting, and administrative dashboards.',
+      'A comprehensive flagship graduation capstone project featuring a multi-role vehicle rental ecosystem with real-time bookings, digital contract lifecycles, identity verification through CCCD/GPLX OCR and face liveness checks, damage reporting, and administrative dashboards.',
     image: '/project-mego.jpg',
-    tags: ['React', 'Node.js', 'MongoDB', 'Express', 'JWT', 'OAuth', 'Vercel'],
+    tags: ['JavaScript', 'Node.js', 'Express', 'MongoDB', 'Python', 'FastAPI', 'React', 'Vite', 'JWT', 'Google OAuth', 'EasyOCR', 'Tesseract OCR', 'OpenCV', 'YuNet/SFace', 'Socket.IO', 'Cloudinary', 'Brevo', 'VNPay', 'Vercel'],
     liveUrl: 'https://megofe.vercel.app',
     sources: [
       {
@@ -49,6 +49,8 @@ const projects = [
       'Engineered responsive fleet discovery, multi-criteria filtering, and seamless booking reservation interfaces with React.',
       'Designed robust RESTful API endpoints for JWT-based Role-Based Access Control (RBAC) and digital contract lifecycle management.',
       'Constructed optimized MongoDB Aggregation pipelines for rental metrics, fleet availability tracking, and revenue summaries.',
+      'Built a secure identity-verification flow: OCR for CCCD/GPLX documents and multi-frame face liveness/matching before approval.',
+      'Integrated Brevo email delivery for OTP flows and Cloudinary private storage for sensitive verification documents.',
     ],
     challenge:
       'Ensuring strict data integrity across concurrent multi-role booking states while coordinating automated contract verifications.',
@@ -62,7 +64,7 @@ const projects = [
     description:
       'A dedicated e-commerce web application designed for browsing, buying, and selling motorcycles with detailed specifications, price filters, customer inquiries, and secure checkout workflows.',
     image: '/project-mebike.jpg',
-    tags: ['React', 'Node.js', 'MongoDB', 'Express', 'JWT', 'Vercel'],
+    tags: ['JavaScript', 'Node.js', 'Express', 'MongoDB', 'React', 'JWT', 'OAuth', 'Socket.IO', 'VNPay', 'Vercel'],
     liveUrl: 'https://mebikefe.vercel.app/',
     sources: [
       {
@@ -90,13 +92,47 @@ const projects = [
       'Gained practical experience building modern reactive e-commerce product catalogs and clean UI component structures.',
   },
   {
+    title: 'MovieTheater',
+    flagship: false,
+    category: 'Entertainment · Online Movie Theater Platform',
+    description:
+      'A full-stack online movie theater platform for discovering films, browsing showtimes, selecting seats, and booking tickets through a streamlined digital cinema experience.',
+    image: '/project-movie-theater.jpg',
+    tags: ['Java', 'Spring Boot', 'PostgreSQL', 'Neon', 'TypeScript', 'React', 'JWT', 'VNPay', 'Vercel'],
+    liveUrl: 'https://movie-theater-frontend-sigma.vercel.app/',
+    sources: [
+      {
+        label: 'Frontend source',
+        href: 'https://gitlab.com/tainguyen4567/movie-theater-frontend',
+        provider: 'gitlab',
+      },
+      {
+        label: 'Backend source',
+        href: 'https://gitlab.com/tainguyen4567/movie-theater-backend',
+        provider: 'gitlab',
+      },
+    ],
+    role: 'Full-Stack Developer',
+    problem:
+      'Moviegoers need a responsive, secure way to explore available films, select seats, and book tickets online.',
+    contributions: [
+      'Built a responsive React and TypeScript experience for browsing films, showtimes, and seat availability.',
+      'Developed REST APIs with Spring Boot, Spring Security, and JWT-based authentication.',
+      'Integrated PostgreSQL on Neon and VNPay payment workflows; deployed the frontend on Vercel.',
+    ],
+    challenge:
+      'Keeping seats and booking states consistent while delivering a fast, intuitive reservation flow.',
+    takeaway:
+      'Strengthened full-stack engineering skills across React, Spring Boot, secure APIs, and cloud-hosted PostgreSQL.',
+  },
+  {
     title: 'Co-Fitness',
     flagship: false,
     category: 'Health Tech · Gym Personal Trainer (PT) Booking & Coaching',
     description:
       'A streamlined fitness platform connecting trainees with personal trainers (PTs) at gym centers, facilitating trainer discovery, session scheduling, workout routine logging, and progress metrics.',
     image: '/project-cofitness.jpg',
-    tags: ['React', 'Node.js', 'MongoDB', 'TypeScript', 'Tailwind'],
+    tags: ['JavaScript', 'Node.js', 'Express', 'MongoDB', 'React', 'Vite', 'JWT', 'Google OAuth', 'Ant Design', 'Vercel'],
     liveUrl: 'https://co-fitness-fe-sztj.vercel.app/',
     sources: [
       {
@@ -130,7 +166,7 @@ const projects = [
     description:
       'An intelligent personal financial workspace for automated transaction tracking, cash flow analytics, customizable budget limits, Google OAuth security, and AI-powered financial advisory.',
     image: '/project-smartfinance.jpg',
-    tags: ['React', 'Node.js', 'MongoDB', 'Gemini AI', 'OAuth'],
+    tags: ['JavaScript', 'Node.js', 'Express', 'MongoDB', 'React', 'Vite', 'JWT', 'Google OAuth', 'Gemini AI', 'Vercel'],
     liveUrl: 'https://smart-finance-ai-nu.vercel.app/',
     sources: [
       {
@@ -409,7 +445,7 @@ const Projects = () => {
           </p>
         </motion.div>
 
-        {/* Projects Grid: Balanced 2x2 Layout */}
+        {/* Projects Grid */}
         <div className="projects-grid">
           {projects.map((project, index) => (
             <ProjectCard
