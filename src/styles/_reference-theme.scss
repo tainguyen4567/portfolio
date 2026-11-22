@@ -1,0 +1,119 @@
+// Warm, editorial portfolio theme inspired by the supplied HTML reference.
+:root {
+  color-scheme: light;
+  --ref-bg: #f7f5f2;
+  --ref-card: #fff;
+  --ref-ink: #211f2e;
+  --ref-muted: #67636f;
+  --ref-line: #e4e0da;
+  --ref-accent: #5b4fe8;
+  --ref-highlight: #e7e3fb;
+}
+
+html,
+body,
+.portfolio-app-root {
+  background: var(--ref-bg) !important;
+  color: var(--ref-ink) !important;
+  font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif !important;
+}
+
+body { overflow-x: clip; }
+.portfolio-bg-wrapper { display: none !important; }
+.portfolio-content-layer { z-index: 1 !important; }
+
+.portfolio-app-root {
+  --color-bg-base: var(--ref-bg);
+  --color-bg-surface: var(--ref-card);
+  --color-text-primary: var(--ref-ink);
+  --color-text-secondary: var(--ref-ink);
+  --color-text-muted: var(--ref-muted);
+}
+
+.portfolio-navbar-fixed {
+  background: color-mix(in srgb, var(--ref-bg) 88%, transparent) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--ref-line) 78%, transparent) !important;
+  backdrop-filter: blur(18px) !important;
+  .navbar-container { max-width: 1120px; margin: 0 auto; }
+  .brand-logo-img { filter: none; }
+  .nav-link-item { color: var(--ref-muted) !important; }
+  .nav-link-item:hover, .nav-link-item.active { color: var(--ref-accent) !important; }
+  .active-pill { background: var(--ref-highlight) !important; }
+  .status-badge { background: var(--ref-card) !important; color: var(--ref-ink) !important; border: 1px solid var(--ref-line); }
+  .mobile-menu-btn { color: var(--ref-ink) !important; }
+}
+
+.hero-section { min-height: auto !important; padding: 112px 0 42px !important; }
+.hero-container, .about-container, .experience-container, .skills-container,
+.projects-container, .contact-container { max-width: 1120px !important; }
+.hero-title, .section-title, .section-header h2 { color: var(--ref-ink) !important; }
+.hero-name { color: var(--ref-ink) !important; }
+.hero-description, .section-intro, .section-subtitle { color: var(--ref-muted) !important; }
+.text-gradient-crimson {
+  background: linear-gradient(115deg, #5b4fe8, #8d82ff) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+.glass-panel, .education-card, .strength-card, .cert-card, .experience-card,
+.skill-group-card, .project-card, .contact-method-card, .prefs-card,
+.portrait-card, .quote-box {
+  background: var(--ref-card) !important;
+  color: var(--ref-ink) !important;
+  border: 1px solid var(--ref-line) !important;
+  box-shadow: 0 10px 30px rgba(33, 31, 46, .055) !important;
+  backdrop-filter: none !important;
+}
+
+.hero-badges .badge, .tag-item, .project-category, .period-badge,
+.year, .issuer, .skill-item, .skill-tag {
+  background: var(--ref-highlight) !important;
+  color: #473cc9 !important;
+  border-color: transparent !important;
+}
+
+.btn-primary, .btn-case-study, .btn-primary:hover {
+  background: var(--ref-accent) !important;
+  border-color: var(--ref-accent) !important;
+  color: #fff !important;
+}
+.btn-glass, .btn-secondary, .btn-outline {
+  background: var(--ref-card) !important;
+  color: var(--ref-ink) !important;
+  border: 1px solid var(--ref-line) !important;
+}
+
+.about-section, .experience-section, .skills-section, .projects-section,
+.contact-footer-section { padding-top: 62px !important; }
+.section-header { margin-bottom: 26px !important; }
+.project-thumbnail-wrapper { border-radius: 20px !important; }
+.project-card { border-radius: 24px !important; }
+.project-title, .strength-title, .degree-title, .cert-title,
+.skill-group-card h3, .experience-card h3 { color: var(--ref-ink) !important; }
+.project-desc, .strength-desc, .card-desc, .section-text,
+.contact-method-card p, .experience-card p, .role-description,
+.org-name, .contact-intro, .header-desc, .section-intro { color: var(--ref-muted) !important; }
+.role-title, .org-name, .spec-title, .item-title, .category-title,
+.contact-headline, .prefs-title, .item-value, .item-value-link,
+.pref-value, .nav-link-text { color: var(--ref-ink) !important; }
+.contact-item-box, .timeline-content, .specializations-box, .spec-item {
+  background: var(--ref-card) !important;
+  color: var(--ref-ink) !important;
+  border-color: var(--ref-line) !important;
+  box-shadow: 0 10px 30px rgba(33, 31, 46, .055) !important;
+}
+.cert-icon, .icon-wrapper, .icon-grad, .check-icon { color: var(--ref-accent) !important; }
+.contact-footer-section { background: transparent !important; }
+.case-study-backdrop { backdrop-filter: blur(8px); }
+
+@media (max-width: 768px) {
+  .hero-section { padding-top: 96px !important; }
+  .hero-container { gap: 24px !important; }
+  .about-section, .experience-section, .skills-section, .projects-section,
+  .contact-footer-section { padding-top: 44px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
