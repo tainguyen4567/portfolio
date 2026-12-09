@@ -1,18 +1,27 @@
 import { motion } from 'framer-motion';
 import { Moon, Sun } from 'lucide-react';
-import { navIds } from '../../data/translations';
 
-export default function SiteHeader({ activeSection, dark, language, onToggleLanguage, onToggleTheme, onOpenSearch, t }) {
+export default function SiteHeader({
+  activeSection,
+  dark,
+  language,
+  onToggleLanguage,
+  onToggleTheme,
+  onOpenSearch,
+  t,
+  navItems,
+  logoUrl = '/logo-ntt-tech.png',
+}) {
   return (
     <header className="site-header">
       <nav className="nav-inner" aria-label={language === 'en' ? 'Main navigation' : 'Điều hướng chính'}>
         <a className="wordmark" href="#top" aria-label={language === 'en' ? 'Back to top' : 'Về đầu trang'}>
-          <img src="/logo-ntt-tech.png" alt="Logo NTT" />
+          <img src={logoUrl || '/logo-ntt-tech.png'} alt="Logo" />
         </a>
         <div className="nav-links">
-          {navIds.map((id, index) => (
-            <motion.a key={id} href={`#${id}`} className={activeSection === id ? 'active' : ''} whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }}>
-              {t.nav[index]}
+          {navItems.map((item) => (
+            <motion.a key={item.id} href={`#${item.id}`} className={activeSection === item.id ? 'active' : ''} whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }}>
+              {item.label}
             </motion.a>
           ))}
         </div>

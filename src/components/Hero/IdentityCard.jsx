@@ -8,7 +8,11 @@ const ITERATIONS = 20;
 const INTRO_SPIN_DURATION = 700;
 const MAX_BODY_REACH = SEGMENTS * LENGTH + CARD_MASS_LENGTH - 8;
 
-export default function IdentityCard({ language = 'en' }) {
+export default function IdentityCard({ language = 'en', identityData }) {
+  const lanyardText = identityData?.lanyardText || 'Tài · Full-stack';
+  const photoUrl = identityData?.photoUrl || '/profile-new.jpg';
+  const cardName = identityData?.name || 'Nguyễn Tấn Tài';
+  const cardRole = identityData?.role || 'FULL-STACK DEVELOPER';
   const boxRef = useRef(null);
   const assemblyRef = useRef(null);
   const ropeRef = useRef(null);
@@ -242,12 +246,12 @@ export default function IdentityCard({ language = 'en' }) {
           <path data-rope d="" fill="none" stroke="#3022a8" strokeWidth="31" strokeLinecap="round"/>
           <path data-rope d="" fill="none" stroke="url(#verlet-lanyard)" strokeWidth="24" strokeLinecap="round"/>
           <path data-rope d="" fill="none" stroke="rgba(255,255,255,.36)" strokeWidth="1.8" strokeDasharray="1.5 5.5" strokeLinecap="round"/>
-          <text className="lanyard-text"><textPath href="#verlet-text" startOffset="50%">Tài · Full-stack</textPath></text>
+          <text className="lanyard-text"><textPath href="#verlet-text" startOffset="50%">{lanyardText}</textPath></text>
           <path id="verlet-text" data-rope d="" fill="none"/>
         </svg>
         <article className="id-card" ref={cardRef} role="button" tabIndex={0} aria-label={language === 'en' ? 'Drag the ID card to swing it' : 'Kéo thẻ để đung đưa'}>
-          <span className="id-slot"/><img draggable="false" onDragStart={(event) => event.preventDefault()} src="/profile-new.jpg" alt={language === 'en' ? 'Portrait of Nguyễn Tấn Tài' : 'Chân dung Nguyễn Tấn Tài'}/>
-          <div className="id-caption"><strong>Nguyễn Tấn Tài</strong><span>FULL-STACK DEVELOPER</span></div>
+          <span className="id-slot"/><img draggable="false" onDragStart={(event) => event.preventDefault()} src={photoUrl} alt={language === 'en' ? `Portrait of ${cardName}` : `Chân dung ${cardName}`}/>
+          <div className="id-caption"><strong>{cardName}</strong><span>{cardRole}</span></div>
         </article>
       </div>
     </div>

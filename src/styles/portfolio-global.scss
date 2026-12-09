@@ -348,7 +348,7 @@ a {
     var(--ink) 0%,
     #7668f2 22%,
     #c0a0ff 39%,
-    #5b4fe8 56%,
+    var(--accent) 56%,
     #63c9db 76%,
     #7568ef 90%,
     var(--ink) 100%
@@ -387,6 +387,33 @@ a {
   transition:
     transform 0.18s,
     background 0.18s;
+}
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--bg);
+  color: var(--ink) !important;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 13px 20px;
+  border-radius: 999px;
+  transition:
+    transform 0.18s,
+    border-color 0.18s,
+    background 0.18s;
+}
+.button-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--soft);
 }
 .cta-magnet {
   width: fit-content;
